@@ -1,0 +1,29 @@
+{% extends 'shop/base.html' %}
+{% block title %}Отзывы{% endblock %}
+{% block content %}
+<h2>Отзывы</h2>
+
+{% if user.is_authenticated %}
+<p><a href="{% url 'review_create' %}" class="btn btn-primary">+ Добавить отзыв</a></p>
+{% else %}
+<p><a href="{% url 'login' %}" class="btn btn-primary">Войдите, чтобы оставить отзыв</a></p>
+{% endif %}
+
+{% for review in reviews %}
+<article class="card" itemscope itemtype="https://schema.org/Review">
+    <h3>
+        <a href="{% url 'review_detail' review.pk %}" itemprop="author">{{ review.user.username }}</a>
+    </h3>
+    <p><strong>Оценка:</strong> <data value="{{ review.rating }}" itemprop="reviewRating">{{ review.rating }}/5</data></p>
+    <p itemprop="reviewBody">{{ review.text|truncatewords:20 }}</p>
+    <p><time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"d/m/Y H:i" }}</time></p>
+
+    {% if user == review.user or user.is_superuser %}
+        <a href="{% url 'review_update' review.pk %}">Редактировать</a> ·
+        <a href="{% url 'review_delete' review.pk %}">Удалить</a>
+    {% endif %}
+</article>
+{% empty %}
+<p>Отзывов пока нет.</p>
+{% endfor %}
+{% endblock %}

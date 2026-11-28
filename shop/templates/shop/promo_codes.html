@@ -1,0 +1,42 @@
+{% extends 'shop/base.html' %}
+{% block title %}Промокоды{% endblock %}
+{% block content %}
+<h2>Промокоды и купоны</h2>
+
+<section aria-labelledby="active-title">
+<h3 id="active-title">Действующие</h3>
+<table>
+  <caption>Активные промокоды</caption>
+  <thead><tr><th scope="col">Код</th><th scope="col">Скидка</th><th scope="col">Действует до</th><th scope="col">Описание</th></tr></thead>
+  <tbody>
+    {% for p in active %}
+    <tr>
+      <th scope="row">{{ p.code }}</th>
+      <td>{{ p.discount_percent }}%</td>
+      <td><time datetime="{{ p.valid_to|date:'Y-m-d' }}">{{ p.valid_to|date:"d/m/Y" }}</time></td>
+      <td>{{ p.description }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Нет активных промокодов.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</section>
+
+<section aria-labelledby="archive-title">
+<h3 id="archive-title">Архив</h3>
+<table>
+  <caption>Архивные промокоды</caption>
+  <thead><tr><th scope="col">Код</th><th scope="col">Скидка</th><th scope="col">Действовал до</th></tr></thead>
+  <tbody>
+    {% for p in archive %}
+    <tr>
+      <th scope="row">{{ p.code }}</th><td>{{ p.discount_percent }}%</td><td>{{ p.valid_to|date:"d/m/Y" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">Архив пуст.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+Django==5.2.0
+requests
+Pillow
+coverage
+psycopg2-binary
+django-cleanup
+matplotlib
+gunicorn

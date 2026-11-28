@@ -1,0 +1,56 @@
+{% extends 'shop/base.html' %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h2>Корзина заказа</h2>
+
+{% if items %}
+<table>
+  <caption>Состав корзины</caption>
+  <thead>
+    <tr>
+      <th scope="col">Услуга</th>
+      <th scope="col">Категория</th>
+      <th scope="col">Цена за ед.</th>
+      <th scope="col">Количество</th>
+      <th scope="col">Сумма</th>
+      <th scope="col">Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <th scope="row"><a href="{% url 'service_detail' item.service.pk %}">{{ item.service.name }}</a></th>
+      <td>{{ item.service.service_type.category.name }}</td>
+      <td>{{ item.service.full_price }} руб.</td>
+      <td>
+        <form method="post" action="{% url 'cart_update' item.service.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" name="action" value="decrease" class="btn btn-secondary" aria-label="Уменьшить количество">−</button>
+        </form>
+        {{ item.quantity }}
+        <form method="post" action="{% url 'cart_update' item.service.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit" name="action" value="increase" class="btn btn-secondary" aria-label="Увеличить количество">+</button>
+        </form>
+      </td>
+      <td>{{ item.line_total|floatformat:2 }} руб.</td>
+      <td>
+        <form method="post" action="{% url 'cart_remove' item.service.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th scope="row" colspan="4">Итого</th><td colspan="2"><strong>{{ total|floatformat:2 }} руб.</strong></td></tr>
+  </tfoot>
+</table>
+
+<p><a href="{% url 'payment' %}" class="btn btn-primary">Оплатить</a>
+ <a href="{% url 'services' %}" class="btn btn-secondary">Продолжить выбор услуг</a></p>
+{% else %}
+<p>Корзина пуста. <a href="{% url 'services' %}">Перейти в каталог услуг</a>.</p>
+{% endif %}
+{% endblock %}

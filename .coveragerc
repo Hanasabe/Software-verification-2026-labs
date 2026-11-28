@@ -1,0 +1,11 @@
+[run]
+source = shop, repair_shop
+omit =
+    */migrations/*
+    */tests/*
+    repair_shop/settings.py
+    repair_shop/wsgi.py
+    manage.py
+
+[report]
+fail_under = 70

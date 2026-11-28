@@ -1,0 +1,54 @@
+{% extends 'shop/base.html' %}
+{% block title %}Оплата{% endblock %}
+{% block content %}
+<h2>Оплата заказа</h2>
+
+<section aria-labelledby="order-summary-title">
+  <h3 id="order-summary-title">Ваш заказ</h3>
+  <table>
+    <caption>Список услуг к оплате</caption>
+    <thead><tr><th scope="col">Услуга</th><th scope="col">Кол-во</th><th scope="col">Сумма</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr><th scope="row">{{ item.service.name }}</th><td>{{ item.quantity }}</td><td>{{ item.line_total|floatformat:2 }} руб.</td></tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><th scope="row" colspan="2">К оплате</th><td><strong>{{ total|floatformat:2 }} руб.</strong></td></tr>
+    </tfoot>
+  </table>
+</section>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  <fieldset>
+    <legend>Данные карты</legend>
+    <p class="field">
+      <label for="id_card_name">Имя владельца карты</label>
+      <input type="text" id="id_card_name" name="card_name" required minlength="3" placeholder="IVAN IVANOV" autocomplete="cc-name">
+    </p>
+    <p class="field">
+      <label for="id_card_number">Номер карты</label>
+      <input type="text" id="id_card_number" name="card_number" required
+             pattern="\d{4} \d{4} \d{4} \d{4}" title="Формат: 0000 0000 0000 0000"
+             placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+    </p>
+    <p class="field">
+      <label for="id_card_expiry">Срок действия</label>
+      <input type="month" id="id_card_expiry" name="card_expiry" required autocomplete="cc-exp">
+    </p>
+    <p class="field">
+      <label for="id_card_cvc">CVC/CVV</label>
+      <input type="password" id="id_card_cvc" name="card_cvc" required pattern="\d{3}" title="Три цифры" inputmode="numeric" autocomplete="cc-csc">
+    </p>
+    <p class="field">
+      <label for="id_agree">
+        <input type="checkbox" id="id_agree" name="agree" required style="width:auto">
+        Я согласен с <a href="{% url 'privacy' %}" target="_blank" rel="noopener">политикой конфиденциальности</a>
+      </label>
+    </p>
+  </fieldset>
+  <button type="submit" class="btn btn-primary">Оплатить {{ total|floatformat:2 }} руб.</button>
+  <a href="{% url 'cart' %}" class="btn btn-secondary">Назад в корзину</a>
+</form>
+{% endblock %}

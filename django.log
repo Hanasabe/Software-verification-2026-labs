@@ -1,0 +1,890 @@
+INFO 2026-05-28 02:41:15,740 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-05-28 02:41:32,864 shop.views Failed to build statistics chart
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/repair_shop_modified/shop/views.py", line 144, in _build_statistics_chart
+    ax4.yaxis.set_major_locator(MaxNLocator(integer=True))
+                                ^^^^^^^^^^^
+NameError: name 'MaxNLocator' is not defined
+ERROR 2026-05-28 02:42:06,505 shop.views Failed to build statistics chart
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/repair_shop_modified/shop/views.py", line 144, in _build_statistics_chart
+    ax4.yaxis.set_major_locator(MaxNLocator(integer=True))
+                                ^^^^^^^^^^^
+NameError: name 'MaxNLocator' is not defined
+ERROR 2026-05-28 02:42:09,274 shop.views Failed to build statistics chart
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/repair_shop_modified/shop/views.py", line 144, in _build_statistics_chart
+    ax4.yaxis.set_major_locator(MaxNLocator(integer=True))
+                                ^^^^^^^^^^^
+NameError: name 'MaxNLocator' is not defined
+ERROR 2026-05-28 02:44:06,630 shop.views Failed to build statistics chart
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/repair_shop_modified/shop/views.py", line 144, in _build_statistics_chart
+    ax4.yaxis.set_major_locator(MaxNLocator(integer=True))
+                                ^^^^^^^^^^^
+NameError: name 'MaxNLocator' is not defined
+WARNING 2026-05-28 02:44:14,105 django.request Not Found: /stats/
+INFO 2026-05-28 02:54:20,832 django.utils.autoreload /home/matebook14/Рабочий стол/repair_shop_modified/shop/views.py changed, reloading.
+INFO 2026-05-28 02:54:22,169 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 02:54:30,408 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 02:58:28,457 django.utils.autoreload /home/matebook14/Рабочий стол/repair_shop_modified/repair_shop/settings.py changed, reloading.
+INFO 2026-05-28 02:58:29,521 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 03:00:26,071 shop.views User logged in: master
+INFO 2026-05-28 03:00:52,398 shop.views User logged out: master
+INFO 2026-05-28 03:01:01,888 shop.views User logged in: admin
+INFO 2026-05-28 03:03:23,352 shop.views User logged in: master1
+INFO 2026-05-28 03:03:33,286 shop.views User logged out: master1
+INFO 2026-05-28 03:03:44,627 shop.views User logged in: admin
+INFO 2026-05-28 03:45:26,096 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 03:45:37,175 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-05-28 03:45:40,833 django.request Internal Server Error: /login/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py", line 365, in user_login
+    return render(request, 'shop/login.html', {'form': form, **base_context()})
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/defaulttags.py", line 479, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/urls/base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 851, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'reviews' not found. 'reviews' is not a valid view function or pattern name.
+ERROR 2026-05-28 03:45:44,619 django.request Internal Server Error: /login/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py", line 365, in user_login
+    return render(request, 'shop/login.html', {'form': form, **base_context()})
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/template/defaulttags.py", line 479, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/urls/base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/urls/resolvers.py", line 851, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'reviews' not found. 'reviews' is not a valid view function or pattern name.
+INFO 2026-05-28 03:47:52,118 django.utils.autoreload /home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py changed, reloading.
+INFO 2026-05-28 03:47:53,312 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 03:48:40,352 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 03:49:08,172 shop.views User logged in: admin
+INFO 2026-05-28 10:12:11,629 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:12:49,106 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-05-28 10:12:52,021 django.request Internal Server Error: /
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/venv/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py", line 165, in index
+    ctx = base_context()
+  File "/home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py", line 73, in base_context
+    utc_now = datetime.now(dt_timezone.utc)
+              ^^^^^^^^
+NameError: name 'datetime' is not defined. Did you forget to import 'datetime'?
+INFO 2026-05-28 10:13:00,553 django.utils.autoreload /home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py changed, reloading.
+INFO 2026-05-28 10:13:01,345 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:13:04,631 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:15:00,335 django.utils.autoreload /home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py changed, reloading.
+INFO 2026-05-28 10:15:01,125 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:15:08,191 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:15:29,600 django.utils.autoreload /home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py changed, reloading.
+INFO 2026-05-28 10:15:30,511 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:15:34,031 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:16:10,698 django.utils.autoreload /home/matebook14/Рабочий стол/my_archive_with_review_crud/shop/views.py changed, reloading.
+INFO 2026-05-28 10:16:11,536 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:16:14,230 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:20:02,855 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-05-28 10:20:21,477 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-12 09:07:46,442 matplotlib.font_manager Failed to extract font properties from /usr/share/fonts/truetype/noto/NotoColorEmoji.ttf: Non-scalable fonts are not supported
+INFO 2026-09-12 09:07:48,930 matplotlib.font_manager generated new fontManager
+INFO 2026-09-12 09:08:10,412 django.utils.autoreload Watching for file changes with StatReloader
+WARNING 2026-09-12 09:08:32,349 django.request Not Found: /favicon.ico
+INFO 2026-09-12 09:57:07,876 django.utils.autoreload /home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/models.py changed, reloading.
+INFO 2026-09-12 09:57:10,685 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-12 09:59:47,268 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-12 10:02:28,140 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-12 10:04:36,409 shop.views User logged in: admin
+INFO 2026-09-14 16:13:13,734 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-14 17:19:35,755 django.utils.autoreload Watching for file changes with StatReloader
+WARNING 2026-09-14 17:33:22,319 django.request Not Found: /favicon.ico
+INFO 2026-09-14 17:38:42,790 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-14 23:54:06,351 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-14 23:58:50,195 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:00:15,065 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:04:58,194 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:08:03,555 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:10:10,621 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:13:57,318 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:15:17,926 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 00:18:16,143 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-15 21:43:55,039 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-16 15:30:11,213 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-16 16:48:17,212 shop.views User logged in: admin
+INFO 2026-09-17 20:44:57,150 django.utils.autoreload Watching for file changes with StatReloader
+WARNING 2026-09-17 20:58:59,978 django.request Not Found: /favicon.ico
+INFO 2026-09-17 21:08:45,302 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-09-17 21:08:47,995 django.request Internal Server Error: /privacy/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/views.py", line 322, in privacy
+    return render(request, 'shop/privacy.html', base_context())
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 479, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/urls/base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 851, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'blank' not found. 'blank' is not a valid view function or pattern name.
+ERROR 2026-09-17 21:08:50,317 django.request Internal Server Error: /privacy/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/views.py", line 322, in privacy
+    return render(request, 'shop/privacy.html', base_context())
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 479, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/urls/base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 851, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'blank' not found. 'blank' is not a valid view function or pattern name.
+INFO 2026-09-17 21:10:09,133 django.utils.autoreload /home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/urls.py changed, reloading.
+INFO 2026-09-17 21:10:10,373 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:10:18,966 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-09-17 21:10:24,078 django.request Internal Server Error: /blank/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/views.py", line 326, in blank
+    return render(request, 'shop/blank.html')
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: shop/blank.html
+INFO 2026-09-17 21:10:54,629 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:11:56,999 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:21:10,259 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:27:27,070 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:35:05,664 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 22:25:07,649 django.utils.autoreload /home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/views.py changed, reloading.
+INFO 2026-09-17 22:25:08,389 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 22:25:13,163 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 22:29:44,291 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-09-18 01:01:14,782 django.request Internal Server Error: /admin/shop/companyinfo/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/contrib/admin/templatetags/base.py", line 45, in render
+    return super().render(context)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/library.py", line 271, in render
+    new_context = context.new(_dict)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 273, in new
+    new_context = super().new(values)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 110, in new
+    new_context = copy(self)
+  File "/usr/lib/python3.14/copy.py", line 82, in copy
+    return copier(x)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 158, in __copy__
+    duplicate = super().__copy__()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 39, in __copy__
+    duplicate.dicts = self.dicts[:]
+    ^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'dicts' and no __dict__ for setting new attributes
+ERROR 2026-09-18 01:01:19,298 django.request Internal Server Error: /admin/shop/vacancy/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/contrib/admin/templatetags/base.py", line 45, in render
+    return super().render(context)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/library.py", line 271, in render
+    new_context = context.new(_dict)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 273, in new
+    new_context = super().new(values)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 110, in new
+    new_context = copy(self)
+  File "/usr/lib/python3.14/copy.py", line 82, in copy
+    return copier(x)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 158, in __copy__
+    duplicate = super().__copy__()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 39, in __copy__
+    duplicate.dicts = self.dicts[:]
+    ^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'dicts' and no __dict__ for setting new attributes
+ERROR 2026-09-18 01:01:23,638 django.request Internal Server Error: /admin/shop/order/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/contrib/admin/templatetags/base.py", line 45, in render
+    return super().render(context)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/library.py", line 271, in render
+    new_context = context.new(_dict)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 273, in new
+    new_context = super().new(values)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 110, in new
+    new_context = copy(self)
+  File "/usr/lib/python3.14/copy.py", line 82, in copy
+    return copier(x)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 158, in __copy__
+    duplicate = super().__copy__()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 39, in __copy__
+    duplicate.dicts = self.dicts[:]
+    ^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'dicts' and no __dict__ for setting new attributes
+ERROR 2026-09-18 01:01:25,875 django.request Internal Server Error: /admin/shop/companyinfo/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/contrib/admin/templatetags/base.py", line 45, in render
+    return super().render(context)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/library.py", line 271, in render
+    new_context = context.new(_dict)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 273, in new
+    new_context = super().new(values)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 110, in new
+    new_context = copy(self)
+  File "/usr/lib/python3.14/copy.py", line 82, in copy
+    return copier(x)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 158, in __copy__
+    duplicate = super().__copy__()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 39, in __copy__
+    duplicate.dicts = self.dicts[:]
+    ^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'dicts' and no __dict__ for setting new attributes
+ERROR 2026-09-18 01:01:29,100 django.request Internal Server Error: /admin/auth/group/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/contrib/admin/templatetags/base.py", line 45, in render
+    return super().render(context)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/library.py", line 271, in render
+    new_context = context.new(_dict)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 273, in new
+    new_context = super().new(values)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 110, in new
+    new_context = copy(self)
+  File "/usr/lib/python3.14/copy.py", line 82, in copy
+    return copier(x)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 158, in __copy__
+    duplicate = super().__copy__()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 39, in __copy__
+    duplicate.dicts = self.dicts[:]
+    ^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'dicts' and no __dict__ for setting new attributes
+ERROR 2026-09-18 01:01:31,781 django.request Internal Server Error: /admin/shop/vacancy/
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 171, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 163, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 65, in render
+    result = block.nodelist.render(context)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 1000, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/base.py", line 961, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/contrib/admin/templatetags/base.py", line 45, in render
+    return super().render(context)
+           ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/library.py", line 271, in render
+    new_context = context.new(_dict)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 273, in new
+    new_context = super().new(values)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 110, in new
+    new_context = copy(self)
+  File "/usr/lib/python3.14/copy.py", line 82, in copy
+    return copier(x)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 158, in __copy__
+    duplicate = super().__copy__()
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/django/template/context.py", line 39, in __copy__
+    duplicate.dicts = self.dicts[:]
+    ^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'dicts' and no __dict__ for setting new attributes
+INFO 2026-09-18 01:06:54,900 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 01:08:56,251 django.utils.autoreload /home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/forms.py changed, reloading.
+INFO 2026-09-18 01:08:56,907 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 01:09:25,781 django.utils.autoreload /home/matebook14/Рабочий стол/IGI/IGI/LR5/shop/forms.py changed, reloading.
+INFO 2026-09-18 01:09:26,476 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 03:26:21,326 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 03:27:26,136 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 03:28:56,452 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 03:33:51,274 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 03:34:22,411 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 03:57:28,489 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 13:40:27,816 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 14:01:30,726 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 14:10:52,728 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 14:24:45,556 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 14:27:45,058 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 14:31:00,061 django.utils.autoreload Watching for file changes with StatReloader
+INFO 2026-11-23 12:59:40,127 django.utils.autoreload Watching for file changes with StatReloader
+WARNING 2026-11-23 12:59:49,383 django.request Not Found: /media/company/about_company.mp4
+WARNING 2026-11-23 12:59:49,388 django.request Not Found: /media/company/greeting.mp3

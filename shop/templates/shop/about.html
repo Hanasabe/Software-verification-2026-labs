@@ -1,0 +1,115 @@
+{% extends 'shop/base.html' %}
+{% block title %}О компании{% endblock %}
+{% block content %}
+<h2>О компании</h2>
+
+{% if company %}
+  <article itemscope itemtype="https://schema.org/LocalBusiness">
+    <figure style="float:left; width:120px; margin-right:18px;">
+      <img src="{{ company_logo }}" alt="Логотип компании" width="110" height="110" itemprop="logo">
+      <figcaption>Логотип</figcaption>
+    </figure>
+    <h3 itemprop="name">{{ company.name }}</h3>
+    <p itemprop="description">{{ company.description }}</p>
+  </article>
+  <p style="clear:both"></p>
+
+  {% if company.video %}
+  <section aria-labelledby="video-title">
+    <h3 id="video-title">Видео о компании</h3>
+    <video controls width="480" preload="metadata">
+      <source src="{{ company.video.url }}" type="video/mp4">
+      Ваш браузер не поддерживает воспроизведение видео. <a href="{{ company.video.url }}" download>Скачать видео</a>.
+    </video>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="audio-title">
+    <h3 id="audio-title">Аудио-приветствие</h3>
+    <audio controls>
+      <source src="/media/company/greeting.mp3" type="audio/mpeg">
+      Ваш браузер не поддерживает воспроизведение аудио.
+    </audio>
+  </section>
+
+  {% if history_items %}
+  <section aria-labelledby="history-title">
+    <h3 id="history-title">История компании по годам</h3>
+    <dl>
+      {% for year, text in history_items %}
+        <dt><time datetime="{{ year }}">{{ year }}</time></dt>
+        <dd>{{ text }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="requisites-title">
+    <h3 id="requisites-title">Реквизиты</h3>
+    <table>
+      <caption>Юридическая информация и контакты</caption>
+      <thead>
+        <tr>
+          <th id="req-col-field" scope="col">Показатель</th>
+          <th id="req-col-value" scope="col">Значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th id="req-row-org" headers="req-col-field" scope="row" rowspan="2">Организация</th>
+          <td headers="req-row-org req-col-value">{{ company.legal_name|default:company.name }}</td>
+        </tr>
+        <tr>
+          <td headers="req-row-org req-col-value">УНП: {{ company.unp|default:"—" }}</td>
+        </tr>
+        <tr>
+          <th id="req-row-addr" headers="req-col-field" scope="row">Адрес</th>
+          <td headers="req-row-addr req-col-value"><address>{{ company.address }}</address></td>
+        </tr>
+        <tr>
+          <th id="req-row-contacts" headers="req-col-field" scope="row" rowspan="2">Контакты</th>
+          <td headers="req-row-contacts req-col-value">Тел.: <a href="tel:{{ company.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ company.phone }}</a></td>
+        </tr>
+        <tr>
+          <td headers="req-row-contacts req-col-value">Email: <a href="mailto:{{ company.email }}">{{ company.email }}</a></td>
+        </tr>
+        <tr>
+          <th id="req-row-founded" headers="req-col-field" scope="row">Год основания</th>
+          <td headers="req-row-founded req-col-value"><data value="{{ company.founded_year }}">{{ company.founded_year }}</data></td>
+        </tr>
+        <tr>
+          <th id="req-row-bank" headers="req-col-field" scope="row">Банковские реквизиты</th>
+          <td headers="req-row-bank req-col-value">{{ company.bank_details|default:"—" }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="merged-note">Ячейка «Организация» и «Контакты» объединена по вертикали (rowspan), ячейки связаны с заголовками через атрибут <abbr title="Связывает ячейку данных с заголовочной ячейкой по идентификатору">headers</abbr> — используется только для данных, а не для вёрстки.</p>
+  </section>
+
+  {% if company.certificate_text %}
+  <section aria-labelledby="cert-title">
+    <h3 id="cert-title">Сертификат соответствия</h3>
+    <p>Ниже приведён текст сертификата без дополнительного оформления стилями:</p>
+    <pre style="white-space:pre-wrap; font-family:inherit; border:1px solid var(--pink); border-radius:14px; padding:12px; background:#fff;">{{ company.certificate_text }}</pre>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="motto-title">
+    <h3 id="motto-title">Какие то слова</h3>
+    <p class="poem">
+      Это строка один,<br>
+      А это строка два.<br>
+      Это строка три,<br>
+      А это четыре<wbr>!!!!!!!!!!!!!!!!!!.
+    </p>
+    <p>Как говорил основатель мастерской: <q cite="https://example.com/about">Хорошая работа это хорошо</q>.</p>
+    <blockquote cite="https://example.com/reviews">
+      <p>«Ателье «Мастер» — это <abbr title="Своевременное и качественное выполнение работ">СКВ</abbr>-сервис: скорость, качество, внимание».</p>
+      <footer>— из отзыва постоянного клиента</footer>
+    </blockquote>
+  </section>
+
+{% else %}
+  <p>Информация о компании скоро появится.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Ремонт одежды и обуви{% endblock %} — Ателье «Мастер»</title>
+
+<meta name="description" content="{% block meta_description %}Ателье «Мастер»: профессиональный ремонт одежды и обуви в Минске — набойки, замена молний, подшивка, реставрация. Каталог услуг, отзывы и промокоды на сайте.{% endblock %}">
+<meta name="keywords" content="ремонт обуви, ремонт одежды, набойки, замена молнии, ателье, Минск">
+<meta name="author" content="Ателье «Мастер»">
+<meta property="og:title" content="{% block og_title %}Ателье «Мастер» — ремонт одежды и обуви{% endblock %}">
+<meta property="og:description" content="Каталог услуг по ремонту одежды и обуви, новости, отзывы и промокоды.">
+<meta property="og:type" content="website">
+
+<link rel="icon" type="image/png" href="{% static 'shop/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'shop/style.css' %}">
+{% block extra_head %}{% endblock %}
+</head>
+<body itemscope itemtype="https://schema.org/LocalBusiness">
+
+<header class="site-header">
+  <p class="brand">
+    <img class="logo" src="/media/company_logo.png" alt="Логотип ателье «Мастер»">
+    <span>
+      <strong itemprop="name">Ателье «Мастер»</strong><br>
+      <small>ремонт одежды и обуви</small>
+    </span>
+  </p>
+  <p class="auth">
+    {% if user.is_authenticated %}
+      Привет, {{ user.get_full_name|default:user.username }}
+      {% if user.is_superuser %}<em>(Администратор)</em>{% endif %}
+      &nbsp;|&nbsp;<a href="{% url 'logout' %}">Выйти</a>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a> | <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+    &nbsp;|&nbsp;<a href="{% url 'cart' %}" title="Корзина заказа">🛒 Корзина</a>
+  </p>
+</header>
+
+<nav class="main-nav" aria-label="Основная навигация">
+  <ul>
+    <li><a href="{% url 'index' %}">Главная</a></li>
+    <li><a href="{% url 'services' %}">Каталог услуг</a></li>
+    <li><a href="{% url 'news' %}">Новости</a></li>
+    <li><a href="{% url 'glossary' %}">Словарь</a></li>
+    <li><a href="{% url 'contacts' %}">Контакты</a></li>
+    <li><a href="{% url 'vacancies' %}">Вакансии</a></li>
+    <li><a href="{% url 'review_list' %}">Отзывы</a></li>
+    <li><a href="{% url 'promo_codes' %}">Промокоды</a></li>
+    <li><a href="{% url 'about' %}">О нас</a></li>
+    <li><a href="{% url 'privacy' %}">Конфиденциальность</a></li>
+    {% if user.is_authenticated %}
+      {% if user.is_superuser %}
+        <li><a href="{% url 'statistics' %}">Статистика</a></li>
+        <li><a href="/admin/">Админ</a></li>
+      {% else %}
+        {% if user.master %}
+          <li><a href="{% url 'master_dashboard' %}">Кабинет мастера</a></li>
+        {% endif %}
+        {% if user.client %}
+          <li><a href="{% url 'client_dashboard' %}">Мой кабинет</a></li>
+        {% endif %}
+      {% endif %}
+    {% endif %}
+  </ul>
+</nav>
+
+<main class="container" id="top">
+  {% for message in messages %}
+    <p class="msg {% if message.tags == 'error' %}error{% else %}success{% endif %}" role="status">{{ message }}</p>
+  {% endfor %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <section class="footer-columns">
+    <nav class="vertical-nav" aria-label="Дополнительная навигация по сайту">
+      <h3>Быстрые ссылки</h3>
+      <ul>
+        <li><a href="{% url 'privacy' %}">Политика конфиденциальности</a></li>
+        <li><a href="{% url 'vacancies' %}">Вакансии</a></li>
+        <li><a href="{% url 'promo_codes' %}">Промокоды и купоны</a></li>
+        <li><a href="{% url 'glossary' %}">Словарь терминов</a></li>
+        <li><a href="{% url 'blank' %}" target="_blank" rel="noopener">:&#41;</a></li>
+        <li><a href="#top">↑ Наверх</a></li>
+      </ul>
+    </nav>
+    <h3>Контакты</h3>
+    <address itemprop="address">
+      г. Минск, ул. Ленина, 10<br>
+      Тел.: <a href="tel:+375171234567">+375 (17) 123-45-67</a><br>
+      Email: <a href="mailto:info@master-atelier.by">info@master-atelier.by</a>
+    </address>
+  </section>
+  <p>© Ателье «Мастер» | Время сервера: <time datetime="{{ now|date:'Y-m-d\TH:i' }}">{{ now|date:"d/m/Y H:i" }}</time> | UTC: {{ utc_now }}</p>
+</footer>
+
+</body>
+</html>

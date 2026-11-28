@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+{% block title %}Новый заказ{% endblock %}
+{% block content %}
+<h2>Создать заказ</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <fieldset>
+    <legend>Параметры заказа</legend>
+    <p class="field">
+      <label for="id_repair_object">Вещь для ремонта</label>
+      <select id="id_repair_object" name="repair_object" required>
+        {% for obj in repair_objects %}
+          <option value="{{ obj.pk }}">{{ obj }}</option>
+        {% empty %}
+          <option disabled>У вас нет зарегистрированных вещей</option>
+        {% endfor %}
+      </select>
+      <small>Добавить вещь можно через <a href="/admin/">администратора</a>.</small>
+    </p>
+    <p class="field">
+      <label for="id_services">Выберите услуги (можно несколько)</label>
+      <select id="id_services" name="services" multiple style="height:160px" required>
+        {% for s in services %}
+          <option value="{{ s.pk }}">{{ s.name }} — {{ s.full_price }} руб. ({{ s.service_type.category.name }})</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p class="field">
+      <label for="id_promo_code">Промокод</label>
+      <select id="id_promo_code" name="promo_code">
+        <option value="">— без промокода —</option>
+        {% for p in promos %}
+          <option value="{{ p.pk }}">{{ p.code }} ({{ p.discount_percent }}%)</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p class="field">
+      <label for="id_notes">Примечания</label>
+      <textarea id="id_notes" name="notes" rows="3" placeholder="Дополнительные пожелания..."></textarea>
+    </p>
+    <button type="submit" class="btn btn-primary">Создать заказ</button>
+    <a href="{% url 'client_dashboard' %}" class="btn btn-secondary">Отмена</a>
+  </fieldset>
+</form>
+{% endblock %}

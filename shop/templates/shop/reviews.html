@@ -1,0 +1,35 @@
+{% extends 'shop/base.html' %}
+{% block title %}Отзывы{% endblock %}
+{% block content %}
+<h2>Отзывы</h2>
+
+{% if user.is_authenticated %}
+  <fieldset style="max-width:450px; margin-bottom:20px">
+    <legend>Оставить отзыв</legend>
+    <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <p class="field">
+        <label>{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<span style="color:red; font-size:12px">{{ field.errors.0 }}</span>{% endif %}
+      </p>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+  </fieldset>
+{% else %}
+  <p><a href="{% url 'login' %}" class="btn btn-primary">Войдите, чтобы оставить отзыв</a></p>
+{% endif %}
+
+{% for r in reviews %}
+  <article class="card">
+    <strong>{{ r.user.get_full_name|default:r.user.username }}</strong>
+    <span style="color:#f39c12">{% for i in '12345'|make_list %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+    <span style="color:#888; font-size:12px"> — {{ r.created_at|date:"d/m/Y" }}</span>
+    <p style="margin-top:5px">{{ r.text }}</p>
+  </article>
+{% empty %}
+  <p>Отзывов пока нет.</p>
+{% endfor %}
+{% endblock %}

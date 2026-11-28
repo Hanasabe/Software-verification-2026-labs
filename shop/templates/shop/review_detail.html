@@ -1,0 +1,19 @@
+{% extends 'shop/base.html' %}
+{% block title %}Отзыв{% endblock %}
+{% block content %}
+<h2>Отзыв</h2>
+
+<article class="card" itemscope itemtype="https://schema.org/Review">
+    <h3 itemprop="author">{{ review.user.username }}</h3>
+    <p><strong>Оценка:</strong> {{ review.rating }}/5</p>
+    <p itemprop="reviewBody">{{ review.text }}</p>
+    <p><time datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"d/m/Y H:i" }}</time></p>
+
+    {% if user == review.user or user.is_superuser %}
+        <a href="{% url 'review_update' review.pk %}">Редактировать</a> ·
+        <a href="{% url 'review_delete' review.pk %}">Удалить</a>
+    {% endif %}
+</article>
+
+<p><a href="{% url 'review_list' %}">← Назад</a></p>
+{% endblock %}

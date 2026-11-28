@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article itemscope itemtype="https://schema.org/NewsArticle">
+  <h2 itemprop="headline">{{ article.title }}</h2>
+  <p><time datetime="{{ article.published_at|date:'c' }}" itemprop="datePublished">{{ article.published_at|date:"d/m/Y H:i" }}</time></p>
+  {% if article.image %}
+    <figure>
+      <img src="{{ article.image.url }}" alt="{{ article.title }}" itemprop="image">
+      <figcaption>{{ article.title }}</figcaption>
+    </figure>
+  {% endif %}
+  <p itemprop="articleBody">{{ article.content|linebreaks }}</p>
+</article>
+<p><a href="{% url 'news' %}">← Назад к новостям</a></p>
+{% endblock %}

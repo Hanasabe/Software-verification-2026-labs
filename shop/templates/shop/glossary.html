@@ -1,0 +1,16 @@
+{% extends 'shop/base.html' %}
+{% block title %}Словарь терминов{% endblock %}
+{% block content %}
+<h2>Словарь терминов и понятий</h2>
+<p>Часто задаваемые вопросы. Нажмите на вопрос, чтобы увидеть развёрнутый ответ.</p>
+<section aria-label="Список терминов">
+  {% for t in terms %}
+    <details>
+      <summary><dfn>{{ t.question }}</dfn> <small>— добавлено <time datetime="{{ t.added_at|date:'Y-m-d' }}">{{ t.added_at|date:"d/m/Y" }}</time></small></summary>
+      <p>{{ t.answer }}</p>
+    </details>
+  {% empty %}
+    <p>Нет записей.</p>
+  {% endfor %}
+</section>
+{% endblock %}

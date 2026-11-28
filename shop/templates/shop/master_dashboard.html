@@ -1,0 +1,41 @@
+{% extends 'shop/base.html' %}
+{% block title %}Кабинет мастера{% endblock %}
+{% block content %}
+<h2>Кабинет мастера: {{ master }}</h2>
+<p>Специализации: {% for s in master.specializations.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+
+<h3>Мои заказы</h3>
+<table>
+  <caption>Заказы, назначенные мастеру</caption>
+  <thead>
+    <tr><th scope="col">#</th><th scope="col">Клиент</th><th scope="col">Телефон</th><th scope="col">Вещь</th><th scope="col">Услуги</th><th scope="col">Статус</th><th scope="col">Сумма</th><th scope="col">Дата</th><th scope="col">Изменить статус</th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <th scope="row">{{ o.pk }}</th>
+      <td>{{ o.client }}</td>
+      <td>{{ o.client.phone }}</td>
+      <td>{{ o.repair_object }}</td>
+      <td>{% for s in o.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      <td><span class="badge badge-{{ o.status }}">{{ o.get_status_display }}</span></td>
+      <td>{{ o.total_price|floatformat:2 }} руб.</td>
+      <td><time datetime="{{ o.created_at|date:'Y-m-d' }}">{{ o.created_at|date:"d/m/Y" }}</time></td>
+      <td>
+        <form method="post" action="{% url 'update_order_status' o.pk %}" style="display:flex; gap:5px">
+          {% csrf_token %}
+          <select name="status" aria-label="Статус заказа {{ o.pk }}">
+            {% for val, label in o.STATUS %}
+              <option value="{{ val }}" {% if o.status == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-primary" style="padding:4px 8px">✓</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="9">Заказов нет.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

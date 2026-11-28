@@ -1,0 +1,20 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ action }} услугу{% endblock %}
+{% block content %}
+<h2>{{ action }} услугу</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <fieldset>
+    <legend>{{ action }} услугу</legend>
+    {% for field in form %}
+      <p class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<span style="color:#a33; font-size:12px;">{{ field.errors.0 }}</span>{% endif %}
+      </p>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">{{ action }}</button>
+    <a href="{% url 'services' %}" class="btn btn-secondary">Отмена</a>
+  </fieldset>
+</form>
+{% endblock %}

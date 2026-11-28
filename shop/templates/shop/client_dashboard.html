@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+{% block title %}Мой кабинет{% endblock %}
+{% block content %}
+<h2>Личный кабинет</h2>
+<p><strong>{{ user.get_full_name }}</strong> | Телефон: {{ client.phone }} | Возраст: {{ client.age }} лет</p>
+<p><a href="{% url 'create_order' %}" class="btn btn-primary">+ Новый заказ</a></p>
+
+<h3>Мои заказы</h3>
+<table>
+  <caption>История заказов клиента</caption>
+  <thead>
+    <tr><th scope="col">#</th><th scope="col">Вещь</th><th scope="col">Услуги</th><th scope="col">Статус</th><th scope="col">Сумма</th><th scope="col">Дата</th><th scope="col">Мастер</th></tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <th scope="row">{{ o.pk }}</th>
+      <td>{{ o.repair_object }}</td>
+      <td>{% for s in o.services.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      <td><span class="badge badge-{{ o.status }}">{{ o.get_status_display }}</span></td>
+      <td>{{ o.total_price|floatformat:2 }} руб.</td>
+      <td><time datetime="{{ o.created_at|date:'Y-m-d' }}">{{ o.created_at|date:"d/m/Y" }}</time></td>
+      <td>{{ o.master|default:"—" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Заказов пока нет.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

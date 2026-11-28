@@ -1,0 +1,65 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ service.name }}{% endblock %}
+{% block content %}
+
+<nav class="vertical-nav" aria-label="Хлебные крошки">
+  <ul style="display:flex; gap:6px; list-style:none; padding:0;">
+    <li><a href="{% url 'services' %}">Каталог услуг</a></li>
+    <li>→</li>
+    <li>{{ service.name }}</li>
+  </ul>
+</nav>
+
+<article itemscope itemtype="https://schema.org/Service">
+  <h2 itemprop="name">{{ service.name }}</h2>
+  <p>
+    <mark>{{ service.service_type.category.name }}</mark> ·
+    Тип: {{ service.service_type.name }} ·
+    Срок исполнения: <data value="{{ service.duration_days }}">{{ service.duration_days }}</data> дн.
+  </p>
+
+  <p itemprop="description">
+    {{ service.service_type.description|default:"Качественная услуга по ремонту, выполняется мастерами ателье с использованием проверенных материалов." }}
+  </p>
+
+  <table>
+    <caption>Стоимость услуги</caption>
+    <thead>
+      <tr><th scope="col">Показатель</th><th scope="col">Значение</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Стоимость работы</th><td>{{ service.price }} руб.</td></tr>
+      <tr><th scope="row">Запчасти/материалы</th><td>{{ service.total_parts_cost }} руб.</td></tr>
+      <tr><th scope="row"><strong>Итоговая цена</strong></th><td itemprop="offers" itemscope itemtype="https://schema.org/Offer"><strong itemprop="price">{{ service.full_price }}</strong> <span itemprop="priceCurrency" content="BYN">руб.</span></td></tr>
+    </tbody>
+  </table>
+
+  {% if service.servicepart_set.all %}
+  <details>
+    <summary>Используемые запчасти и материалы</summary>
+    <ul>
+      {% for sp in service.servicepart_set.all %}
+        <li>{{ sp.part.name }} — {{ sp.quantity }} {{ sp.part.unit }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+
+  <form method="post" action="{% url 'service_detail' service.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">🛒 Добавить в корзину</button>
+  </form>
+</article>
+
+{% if similar %}
+<section aria-labelledby="similar-title">
+  <h3 id="similar-title">Похожие услуги</h3>
+  <ul class="catalog-list">
+    {% for s in similar %}
+      <li><a href="{% url 'service_detail' s.pk %}">{{ s.name }}</a><br>{{ s.full_price }} руб.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% endblock %}

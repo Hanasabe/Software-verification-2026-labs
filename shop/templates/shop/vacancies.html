@@ -1,0 +1,15 @@
+{% extends 'shop/base.html' %}
+{% block title %}Вакансии{% endblock %}
+{% block content %}
+<h2>Вакансии</h2>
+{% for v in vacancies %}
+  <article class="card">
+    <h3>{{ v.title }}</h3>
+    {% if v.salary %}<p><strong>Зарплата:</strong> {{ v.salary }}</p>{% endif %}
+    <p>{{ v.description }}</p>
+    <p><small>Опубликовано: <time datetime="{{ v.created_at|date:'Y-m-d' }}">{{ v.created_at|date:"d/m/Y" }}</time></small></p>
+  </article>
+{% empty %}
+  <p>Актуальных вакансий нет.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'shop/base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h2>Вход</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <fieldset>
+    <legend>Вход в личный кабинет</legend>
+    {% for field in form %}
+      <p class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<span style="color:#a33; font-size:12px;">{{ field.errors.0 }}</span>{% endif %}
+      </p>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Войти</button>
+    <a href="{% url 'register' %}">Регистрация</a>
+  </fieldset>
+</form>
+{% endblock %}

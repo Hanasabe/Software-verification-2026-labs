@@ -1,0 +1,72 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Услуги{% endblock %}
+{% block content %}
+
+<h2>Услуги</h2>
+
+<form method="get">
+  <fieldset>
+    <legend>Поиск и фильтр услуг</legend>
+    <p class="field">
+      <label for="id_q">Поиск</label>
+      <input type="search" id="id_q" name="q" value="{{ q }}" placeholder="Название услуги...">
+    </p>
+    <p class="field">
+      <label for="id_category">Категория</label>
+      <select id="id_category" name="category">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+          <option value="{{ cat.pk }}" {% if cat_id == cat.pk|stringformat:'s' %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </p>
+    <p class="field">
+      <label for="id_sort">Сортировка</label>
+      <select id="id_sort" name="sort">
+        <option value="">По умолчанию</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+      </select>
+    </p>
+    <button type="submit" class="btn btn-primary">Найти</button>
+    <a href="{% url 'services' %}" class="btn btn-secondary">Сбросить</a>
+  </fieldset>
+</form>
+
+{% if user.is_superuser %}
+  <p><a href="{% url 'service_create' %}" class="btn btn-primary">+ Добавить услугу</a></p>
+{% endif %}
+
+<p><a href="{% static 'shop/files/price-list.csv' %}" download>⬇ Скачать прайс-лист (CSV)</a></p>
+
+<table>
+  <caption>Каталог услуг ателье</caption>
+  <thead>
+    <tr><th scope="col">Название</th><th scope="col">Тип</th><th scope="col">Категория</th><th scope="col">Цена работы</th><th scope="col">Полная цена</th><th scope="col">Срок (дней)</th>
+      {% if user.is_superuser %}<th scope="col">Действия</th>{% endif %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in services %}
+    <tr>
+      <th scope="row"><a href="{% url 'service_detail' s.pk %}">{{ s.name }}</a></th>
+      <td>{{ s.service_type.name }}</td>
+      <td>{{ s.service_type.category.name }}</td>
+      <td>{{ s.price }} руб.</td>
+      <td>{{ s.full_price }} руб.</td>
+      <td>{{ s.duration_days }}</td>
+      {% if user.is_superuser %}
+      <td>
+        <a href="{% url 'service_update' s.pk %}" class="btn btn-secondary">Изм.</a>
+        <a href="{% url 'service_delete' s.pk %}" class="btn btn-danger">Удал.</a>
+      </td>
+      {% endif %}
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Услуги не найдены</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

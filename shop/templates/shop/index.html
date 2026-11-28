@@ -1,0 +1,85 @@
+{% extends 'shop/base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+
+<section class="container with-aside" style="margin:0; padding:0; max-width:none;">
+<section class="primary">
+
+  <h2>Добро пожаловать в Ателье «Мастер»</h2>
+  <p>Мы занимаемся профессиональным <dfn>ремонтом</dfn> одежды и обуви — от простой замены набоек до полной реставрации любимых вещей.
+    <a href="{% url 'services' %}" class="btn btn-primary">Посмотреть каталог услуг</a>
+  </p>
+
+  <section aria-labelledby="banners-title">
+    <h3 id="banners-title">Актуальные предложения</h3>
+    <p class="banner-strip">
+      {% for b in banners %}
+      <figure>
+        <picture>
+          <source media="(max-width: 480px)" srcset="{{ b.src }}">
+          <img src="{{ b.src }}" alt="{{ b.alt }}" width="320" height="90" loading="lazy">
+        </picture>
+        <figcaption>{{ b.alt }}</figcaption>
+      </figure>
+      {% endfor %}
+    </p>
+  </section>
+
+  <section aria-labelledby="catalog-title">
+    <h3 id="catalog-title">Каталог услуг</h3>
+    <ul class="catalog-list">
+      {% for s in catalog_services %}
+        <li>
+          <a href="{% url 'service_detail' s.pk %}"><strong>{{ s.name }}</strong></a><br>
+          <span>{{ s.service_type.category.name }} · <data value="{{ s.full_price }}">{{ s.full_price }} руб.</data></span>
+        </li>
+      {% empty %}
+        <li>Услуги скоро появятся.</li>
+      {% endfor %}
+    </ul>
+    <p><a href="{% url 'services' %}">Смотреть весь каталог →</a></p>
+  </section>
+
+  {% if last_article %}
+    <section aria-labelledby="last-article-title">
+      <h3 id="last-article-title">Последняя новость</h3>
+      <article class="card">
+        <h4>{{ last_article.title }}</h4>
+        <p>{{ last_article.summary }}</p>
+        <a href="{% url 'news_detail' last_article.pk %}">Читать далее →</a>
+      </article>
+    </section>
+  {% endif %}
+
+  <section aria-labelledby="partners-title">
+    <h3 id="partners-title">Наши партнёры</h3>
+    <p class="partners-strip">
+      {% for p in partners %}
+        <a href="{{ p.website }}" target="_blank" rel="noopener noreferrer" title="Перейти на сайт {{ p.name }}">
+          <img src="{{ p.logo.url }}" alt="Логотип компании {{ p.name }}" width="90" height="90" loading="lazy">
+        </a>
+      {% empty %}
+        <span>Список партнёров скоро появится.</span>
+      {% endfor %}
+    </p>
+  </section>
+
+</section>
+
+<aside class="sidebar">
+  {% if weather %}
+    <h3>🌤 Погода ({{ weather.city }})</h3>
+    <p>{{ weather.temp }}°C, {{ weather.description }}</p>
+  {% endif %}
+  {% if quote %}
+    <h3>💬 Цитата дня</h3>
+    <blockquote><p>{{ quote.body }}</p></blockquote>
+    <p>— {{ quote.author }}</p>
+  {% endif %}
+  <h3>📅 Календарь</h3>
+  <pre>{{ calendar_text }}</pre>
+  <p>Дата: <time datetime="{{ today|date:'Y-m-d' }}">{{ today|date:"d/m/Y" }}</time></p>
+</aside>
+</section>
+
+{% endblock %}

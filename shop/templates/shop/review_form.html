@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <fieldset>
+      <legend>{{ title }}</legend>
+      {% for field in form %}
+        <p class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<span style="color:#a33; font-size:12px;">{{ field.errors.0 }}</span>{% endif %}
+        </p>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+    </fieldset>
+</form>
+
+<p><a href="{% url 'review_list' %}">← Назад</a></p>
+{% endblock %}

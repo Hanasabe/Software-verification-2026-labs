@@ -1,0 +1,75 @@
+{% extends 'shop/base.html' %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<h2>Статистика</h2>
+
+<section aria-label="Общие показатели" style="display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap">
+  <article class="card stat-tile"><strong>Общая выручка</strong><br>{{ stats.total_sum }} руб.</article>
+  <article class="card stat-tile"><strong>Среднее по клиентам</strong><br>{{ stats.mean }} руб.</article>
+  <article class="card stat-tile"><strong>Медиана по клиентам</strong><br>{{ stats.median }} руб.</article>
+  <article class="card stat-tile"><strong>Мода по клиентам</strong><br>{{ stats.mode }}</article>
+</section>
+
+<section aria-label="Возрастные показатели" style="display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap">
+  <article class="card stat-tile"><strong>Средний возраст</strong><br>{{ age_stats.mean }} лет</article>
+  <article class="card stat-tile"><strong>Медианный возраст</strong><br>{{ age_stats.median }} лет</article>
+  <article class="card" style="min-width:250px"><strong>Самая популярная категория</strong><br>{% if most_popular_category %}{{ most_popular_category.name }} ({{ most_popular_category.orders_count }}){% else %}Нет данных{% endif %}</article>
+  <article class="card" style="min-width:250px"><strong>Самая прибыльная категория</strong><br>{% if most_profitable_category %}{{ most_profitable_category.name }} ({{ most_profitable_category.revenue|floatformat:2 }} руб.){% else %}Нет данных{% endif %}</article>
+</section>
+
+{% if statistics_chart %}
+  <figure class="card">
+    <h3>График статистики</h3>
+    <img src="data:image/png;base64,{{ statistics_chart }}" alt="График статистики" style="width:100%; height:auto; display:block">
+  </figure>
+{% endif %}
+
+<h3>Клиенты (алфавитный порядок) и суммы заказов</h3>
+<table>
+  <caption>Статистика по клиентам</caption>
+  <thead><tr><th scope="col">Клиент</th><th scope="col">Телефон</th><th scope="col">Возраст</th><th scope="col">Заказов</th><th scope="col">Итого</th></tr></thead>
+  <tbody>
+    {% for row in client_stats %}
+    <tr>
+      <th scope="row">{{ row.client }}</th>
+      <td>{{ row.client.phone }}</td>
+      <td>{{ row.client.age }}</td>
+      <td>{{ row.client.orders.count }}</td>
+      <td>{{ row.total|floatformat:2 }} руб.</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Нет данных.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Категории ремонта</h3>
+<table>
+  <caption>Статистика по категориям</caption>
+  <thead><tr><th scope="col">Категория</th><th scope="col">Услуг</th><th scope="col">Выручка</th></tr></thead>
+  <tbody>
+    {% for row in category_stats %}
+    <tr>
+      <th scope="row">{{ row.name }}</th>
+      <td>{{ row.orders_count }}</td>
+      <td>{{ row.revenue|floatformat:2 }} руб.</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">Нет данных.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h3>Заказы по годам</h3>
+<table>
+  <caption>Динамика заказов по годам</caption>
+  <thead><tr><th scope="col">Год</th><th scope="col">Кол-во заказов</th></tr></thead>
+  <tbody>
+    {% for row in orders_by_year %}
+    <tr><th scope="row">{{ row.year|date:"Y" }}</th><td>{{ row.count }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2">Нет данных.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

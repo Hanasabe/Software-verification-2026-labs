@@ -1,0 +1,24 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}Новости{% endblock %}
+{% block content %}
+<h2>Новости</h2>
+{% for a in articles %}
+  <article class="card" itemscope itemtype="https://schema.org/NewsArticle">
+    {% if a.image %}
+      <figure>
+        <picture>
+          <source media="(max-width: 600px)" srcset="{% static 'shop/img/news-small.jpg' %}">
+          <img src="{{ a.image.url }}" alt="{{ a.title }}" itemprop="image" loading="lazy">
+        </picture>
+      </figure>
+    {% endif %}
+    <h3 itemprop="headline">{{ a.title }}</h3>
+    <p><time datetime="{{ a.published_at|date:'c' }}" itemprop="datePublished">{{ a.published_at|date:"d/m/Y H:i" }}</time></p>
+    <p itemprop="description">{{ a.summary }}</p>
+    <a href="{% url 'news_detail' a.pk %}">Читать далее →</a>
+  </article>
+{% empty %}
+  <p>Нет статей.</p>
+{% endfor %}
+{% endblock %}

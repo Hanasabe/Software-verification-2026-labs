@@ -1,0 +1,100 @@
+{% extends 'shop/base.html' %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<h2>Контакты</h2>
+
+<section aria-labelledby="employees-title">
+  <h3 id="employees-title">Наши сотрудники</h3>
+  <ul class="employees-grid">
+  {% for e in employees %}
+    <li>
+      <article class="card">
+        {% if e.photo %}
+        <figure>
+          <img src="{{ e.photo.url }}" alt="Фото сотрудника {{ e.name }}" loading="lazy">
+          <figcaption>{{ e.position }}</figcaption>
+        </figure>
+        {% endif %}
+        <h4>{{ e.name }}</h4>
+        <p>{{ e.position }}</p>
+        {% if e.phone %}<p>📞 <a href="tel:{{ e.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ e.phone }}</a></p>{% endif %}
+        {% if e.email %}<p>✉ <a href="mailto:{{ e.email }}">{{ e.email }}</a></p>{% endif %}
+        {% if e.description %}<p><small>{{ e.description }}</small></p>{% endif %}
+      </article>
+    </li>
+  {% empty %}
+    <li>Информация о сотрудниках скоро появится.</li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="office-title">
+  <h3 id="office-title">Как нас найти</h3>
+  <address>
+    г. Минск, ул. Ленина, 10<br>
+    Тел.: <a href="tel:+375171234567">+375 (17) 123-45-67</a><br>
+    Email: <a href="mailto:info@master-atelier.by">info@master-atelier.by</a>
+  </address>
+  <iframe title="Карта расположения мастерской"
+          src="https://www.google.com/maps?q=Минск,ул.Ленина,10&output=embed"
+          width="100%" height="280" style="border:0; border-radius:14px;" loading="lazy"></iframe>
+</section>
+
+<section aria-labelledby="feedback-title">
+  <h3 id="feedback-title">Форма обратной связи</h3>
+  <form method="get" action="{% url 'contacts' %}#feedback-title" novalidate>
+    <fieldset>
+      <legend>Свяжитесь с нами</legend>
+      <p class="field">
+        <label for="fb_name">Имя</label>
+        <input type="text" id="fb_name" name="name" required minlength="2" placeholder="Как к вам обращаться">
+      </p>
+      <p class="field">
+        <label for="fb_email">Email</label>
+        <input type="email" id="fb_email" name="email" required placeholder="you@example.com">
+      </p>
+      <p class="field">
+        <label for="fb_phone">Телефон</label>
+        <input type="tel" id="fb_phone" name="phone" pattern="\+375 \((29|33|44|25)\) \d{3}-\d{2}-\d{2}" placeholder="+375 (29) XXX-XX-XX">
+      </p>
+      <p class="field">
+        <label for="fb_topic">Тема обращения</label>
+        <select id="fb_topic" name="topic" required>
+          <option value="">— выберите —</option>
+          <option value="order">Вопрос по заказу</option>
+          <option value="complaint">Жалоба</option>
+          <option value="job">Вакансия</option>
+          <option value="other">Другое</option>
+        </select>
+      </p>
+      <p class="field">
+        <label>Предпочитаемый способ связи</label>
+        <label style="font-weight:normal; display:inline-block; margin-right:12px;">
+          <input type="radio" name="contact_method" value="phone" checked style="width:auto"> Телефон
+        </label>
+        <label style="font-weight:normal; display:inline-block;">
+          <input type="radio" name="contact_method" value="email" style="width:auto"> Email
+        </label>
+      </p>
+      <p class="field">
+        <label for="fb_urgency">Срочность (1 — не срочно, 5 — очень срочно)</label>
+        <input type="range" id="fb_urgency" name="urgency" min="1" max="5" value="3">
+      </p>
+      <p class="field">
+        <label for="fb_date">Удобная дата звонка</label>
+        <input type="date" id="fb_date" name="preferred_date" min="{{ today|date:'Y-m-d' }}">
+      </p>
+      <p class="field">
+        <label for="fb_message">Сообщение</label>
+        <textarea id="fb_message" name="message" rows="4" required minlength="10" placeholder="Опишите ваш вопрос..."></textarea>
+      </p>
+      <p class="field">
+        <label style="font-weight:normal;">
+          <input type="checkbox" name="subscribe" style="width:auto"> Хочу получать новости и промокоды на почту
+        </label>
+      </p>
+      <button type="submit" class="btn btn-primary">Отправить</button>
+    </fieldset>
+  </form>
+</section>
+{% endblock %}
