@@ -1,0 +1,1123 @@
+{
+ "summary": {
+  "requests": 66,
+  "tests": 113,
+  "passed": 112,
+  "failed": 1
+ },
+ "rows": [
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET главная",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/",
+   "status": 200,
+   "ms": 74,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Ответ в формате HTML",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Ателье «Мастер»»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET каталог",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/",
+   "status": 200,
+   "ms": 10,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Замена набоек (пара)»",
+     "ok": true
+    },
+    {
+     "name": "Список содержит таблицу услуг",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET поиск «молни»",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/?q=молни",
+   "status": 200,
+   "ms": 58,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Замена молнии»",
+     "ok": true
+    },
+    {
+     "name": "В ответе нет «Покраска туфель»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET поиск без результата",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/?q=ааааааа",
+   "status": 200,
+   "ms": 7,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе нет «Замена»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET фильтр по категории",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/?category=2",
+   "status": 200,
+   "ms": 50,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Подшивка брюк»",
+     "ok": true
+    },
+    {
+     "name": "В ответе нет «Замена набоек»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET сортировка по цене",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/?sort=price_desc",
+   "status": 200,
+   "ms": 8,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET карточка услуги",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/catalog/1/",
+   "status": 200,
+   "ms": 52,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Полная цена 20,00 или 20.00",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Замена набоек (пара)»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET промокоды",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/promo/",
+   "status": 200,
+   "ms": 6,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "1. Каталог (гость)",
+   "name": "GET отзывы",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/reviews/",
+   "status": 200,
+   "ms": 54,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "GET форма регистрации",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/register/",
+   "status": 200,
+   "ms": 8,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «csrfmiddlewaretoken»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "POST регистрация: неверный телефон (негативный)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/register/",
+   "status": 200,
+   "ms": 52,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе нет «Выйти»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "POST регистрация: верные данные",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/register/",
+   "status": 302,
+   "ms": 187,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Выдан cookie sessionid",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "GET выход",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/logout/",
+   "status": 302,
+   "ms": 6,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "GET форма входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 200,
+   "ms": 46,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Ответ в формате HTML",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «csrfmiddlewaretoken»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "POST вход client1 (неверный пароль)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 200,
+   "ms": 199,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе нет «Выйти»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "GET форма входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 200,
+   "ms": 3,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Ответ в формате HTML",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «csrfmiddlewaretoken»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "2. Регистрация и вход",
+   "name": "POST вход client1",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 302,
+   "ms": 345,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /",
+     "ok": true
+    },
+    {
+     "name": "Выдан cookie sessionid",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "GET карточка услуги (токен)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/catalog/1/",
+   "status": 200,
+   "ms": 11,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "POST добавить в корзину",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/catalog/1/",
+   "status": 302,
+   "ms": 49,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "POST добавить ещё раз",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/catalog/1/",
+   "status": 302,
+   "ms": 9,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "GET корзина: итого 40",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/cart/",
+   "status": 200,
+   "ms": 55,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Итого 40,00",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "POST уменьшить количество",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/cart/update/1/",
+   "status": 302,
+   "ms": 7,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "GET корзина: итого 20",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/cart/",
+   "status": 200,
+   "ms": 53,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Итого 20,00",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "POST оплата: пустая форма (негативный)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/payment/",
+   "status": 200,
+   "ms": 8,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "GET оплата (токен)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/payment/",
+   "status": 200,
+   "ms": 48,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "POST оплата: верные данные",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/payment/",
+   "status": 302,
+   "ms": 8,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "GET корзина после оплаты пуста",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/cart/",
+   "status": 200,
+   "ms": 48,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе нет «Итого»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "3. Корзина и оплата",
+   "name": "GET оплата с пустой корзиной (негативный)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/payment/",
+   "status": 302,
+   "ms": 4,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /cart/",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "4. Заказы клиента",
+   "name": "GET форма заказа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/dashboard/order/new/",
+   "status": 200,
+   "ms": 56,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «id_services»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "4. Заказы клиента",
+   "name": "POST заказ без услуг (негативный)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/dashboard/order/new/",
+   "status": 200,
+   "ms": 13,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "4. Заказы клиента",
+   "name": "POST создать заказ",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/dashboard/order/new/",
+   "status": 302,
+   "ms": 50,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "4. Заказы клиента",
+   "name": "GET кабинет клиента",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/dashboard/",
+   "status": 200,
+   "ms": 16,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Новый»",
+     "ok": true
+    },
+    {
+     "name": "Есть таблица заказов",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "4. Заказы клиента",
+   "name": "GET статистика клиентом (негативный)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/statistics/",
+   "status": 302,
+   "ms": 49,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "4. Заказы клиента",
+   "name": "GET создание услуги клиентом (негативный)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/new/",
+   "status": 302,
+   "ms": 6,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "5. Отзывы",
+   "name": "GET форма отзыва",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/reviews/add/",
+   "status": 200,
+   "ms": 53,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "5. Отзывы",
+   "name": "POST отзыв с оценкой 6 (негативный)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/reviews/add/",
+   "status": 200,
+   "ms": 10,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "5. Отзывы",
+   "name": "POST отзыв с оценкой 5",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/reviews/add/",
+   "status": 302,
+   "ms": 50,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "5. Отзывы",
+   "name": "GET список: отзыв виден",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/reviews/",
+   "status": 200,
+   "ms": 9,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Отзыв из Insomnia»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "5. Отзывы",
+   "name": "POST удалить чужой отзыв (IDOR)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/reviews/3/delete/",
+   "status": 302,
+   "ms": 47,
+   "tests": [
+    {
+     "name": "Нет прав: код 302/403/404",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "5. Отзывы",
+   "name": "GET чужой отзыв остался",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/reviews/3/",
+   "status": 200,
+   "ms": 7,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "GET выход",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/logout/",
+   "status": 302,
+   "ms": 48,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "GET форма входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 200,
+   "ms": 4,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Ответ в формате HTML",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «csrfmiddlewaretoken»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "POST вход master1",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 302,
+   "ms": 353,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /",
+     "ok": true
+    },
+    {
+     "name": "Выдан cookie sessionid",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "GET кабинет мастера",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/master/",
+   "status": 200,
+   "ms": 31,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Статус заказа 1»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "POST статус своего заказа №1",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/master/order/1/status/",
+   "status": 302,
+   "ms": 47,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "POST статус чужого заказа №2 (IDOR)",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/master/order/2/status/",
+   "status": 404,
+   "ms": 9,
+   "tests": [
+    {
+     "name": "Код ответа 404",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "6. Кабинет мастера",
+   "name": "GET статус по GET-запросу не меняется",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/master/order/1/status/?status=ready",
+   "status": 302,
+   "ms": 47,
+   "tests": [
+    {
+     "name": "Код 302 или 405",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "GET выход",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/logout/",
+   "status": 302,
+   "ms": 5,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "GET форма входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 200,
+   "ms": 46,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "Ответ в формате HTML",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «csrfmiddlewaretoken»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "POST вход admin",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 302,
+   "ms": 318,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /",
+     "ok": true
+    },
+    {
+     "name": "Выдан cookie sessionid",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "GET статистика",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/statistics/",
+   "status": 200,
+   "ms": 477,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Медиана»",
+     "ok": true
+    },
+    {
+     "name": "Есть график (img)",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "GET форма услуги",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/new/",
+   "status": 200,
+   "ms": 12,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "POST создать услугу",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/services/new/",
+   "status": 302,
+   "ms": 52,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "GET услуга появилась в каталоге",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/?q=Insomnia",
+   "status": 200,
+   "ms": 12,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Услуга из Insomnia»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "7. Администратор",
+   "name": "GET админ-панель",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/admin/",
+   "status": 200,
+   "ms": 77,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    },
+    {
+     "name": "В ответе есть «Django»",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET выход",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/logout/",
+   "status": 302,
+   "ms": 8,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET кабинет клиента без входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/dashboard/",
+   "status": 302,
+   "ms": 43,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /login/",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET кабинет мастера без входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/master/",
+   "status": 302,
+   "ms": 2,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /login/",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET статистика без входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/statistics/",
+   "status": 302,
+   "ms": 45,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /login/",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET создание заказа без входа",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/dashboard/order/new/",
+   "status": 302,
+   "ms": 2,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /login/",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET форма входа (токен)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 200,
+   "ms": 46,
+   "tests": [
+    {
+     "name": "Код ответа 200",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "POST смена статуса без входа",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/master/order/1/status/",
+   "status": 302,
+   "ms": 4,
+   "tests": [
+    {
+     "name": "Код ответа 302",
+     "ok": true
+    },
+    {
+     "name": "Переход (Location) содержит /login/",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "POST без CSRF-токена",
+   "method": "POST",
+   "url": "http://127.0.0.1:8000/login/",
+   "status": 403,
+   "ms": 44,
+   "tests": [
+    {
+     "name": "Код ответа 403",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET несуществующая услуга",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/catalog/99999/",
+   "status": 404,
+   "ms": 8,
+   "tests": [
+    {
+     "name": "Код ответа 404",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET несуществующая ручка /api/orders/",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/api/orders/",
+   "status": 404,
+   "ms": 48,
+   "tests": [
+    {
+     "name": "Код ответа 404",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "folder": "8. Негативные: без входа и неверные адреса",
+   "name": "GET категория «abc» (не должно быть 500)",
+   "method": "GET",
+   "url": "http://127.0.0.1:8000/services/?category=abc",
+   "status": 500,
+   "ms": 61,
+   "tests": [
+    {
+     "name": "Нет ошибки сервера",
+     "ok": false,
+     "error": "expected 500 to be below 500"
+    }
+   ]
+  }
+ ]
+}

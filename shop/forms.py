@@ -1,13 +1,12 @@
-from datetime import date
 import re
+from datetime import date
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 
-from .models import Client, Review, Order
-
+from .models import Client, Order, Review
 
 PHONE_RE = re.compile(r'^\+375 \((?:29|33|44|25)\) \d{3}-\d{2}-\d{2}$')
 

@@ -1,0 +1,194 @@
+[
+ {
+  "group": "1. Без входа",
+  "name": "GET /dashboard/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /dashboard/order/new/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /master/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /statistics/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /services/new/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /services/1/edit/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /services/1/delete/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /reviews/add/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /reviews/3/edit/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /reviews/3/delete/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "GET /admin/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "1. Без входа",
+  "name": "POST /master/order/1/status/",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Чужой отзыв №1: открыть редактирование",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Чужой отзыв №1: удаление",
+  "ok": true,
+  "info": "отзыв после попытки: код 200"
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Мастер меняет статус заказа другого мастера (№2)",
+  "ok": true,
+  "info": "код 404"
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Клиент меняет статус заказа",
+  "ok": true,
+  "info": "код 302"
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Кабинет клиента с параметром ?client=2 не меняется",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Кабинет клиента с параметром ?client_id=2 не меняется",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Кабинет клиента с параметром ?user=2 не меняется",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Кабинет клиента с параметром ?id=2 не меняется",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "2. IDOR",
+  "name": "Заказ на вещь другого клиента (repair_object=чужой id)",
+  "ok": false,
+  "info": "строк до 4, после 5"
+ },
+ {
+  "group": "3. Ошибки",
+  "name": "DEBUG включён (настройка по умолчанию): /services/?category=abc (код 500)",
+  "ok": false,
+  "info": "раскрыто: Traceback, Exception Value, Request Method, /home/, site-packages"
+ },
+ {
+  "group": "3. Ошибки",
+  "name": "DEBUG включён (настройка по умолчанию): /no-such-page/ (код 404)",
+  "ok": false,
+  "info": "раскрыто: Request Method"
+ },
+ {
+  "group": "3. Ошибки",
+  "name": "DJANGO_DEBUG=0: /services/?category=abc (код 500)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "3. Ошибки",
+  "name": "DJANGO_DEBUG=0: /no-such-page/ (код 404)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "В журнале есть запись: вход пользователя",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "В журнале есть запись: выход",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "В журнале есть запись: создание заказа",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "В журнале есть запись: смена статуса",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "В журнале есть запись: создание отзыва",
+  "ok": false,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "В журнале есть запись: ошибка 500 с трассировкой",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "group": "4. Журнал",
+  "name": "Неудачный вход попадает в журнал",
+  "ok": false,
+  "info": ""
+ }
+]

@@ -3,21 +3,32 @@
 Запуск: python manage.py seed_data
 """
 from datetime import date, timedelta
-from io import BytesIO
 
 from django.contrib.auth.models import User
-from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from django.utils import timezone
-from PIL import Image, ImageDraw, ImageFont
 
 from shop.models import (
-    Article, Client, CompanyInfo, Employee, GlossaryTerm, Master,
-    Order, OrderService, Partner, PromoCode, RepairCategory, RepairObject,
-    Review, Service, ServicePart, ServiceType, Specialization, SparePart,
-    Vacancy
+    Article,
+    Client,
+    CompanyInfo,
+    Employee,
+    GlossaryTerm,
+    Master,
+    Order,
+    OrderService,
+    Partner,
+    PromoCode,
+    RepairCategory,
+    RepairObject,
+    Review,
+    Service,
+    ServicePart,
+    ServiceType,
+    SparePart,
+    Specialization,
+    Vacancy,
 )
-
 
 # def build_placeholder_image(text, background):
 #     image = Image.new('RGB', (900, 500), background)
@@ -126,7 +137,7 @@ class Command(BaseCommand):
             ('master1', 'Иван', 'Петров', '+375 (29) 111-11-11', date(1985, 3, 15), [spec1], 'Ремонт обуви'),
             ('master2', 'Ольга', 'Сидорова', '+375 (29) 222-22-22', date(1990, 7, 20), [spec2], 'Ремонт одежды'),
         ]
-        for uname, fn, ln, phone, bd, specs, label in master_data:
+        for uname, fn, ln, phone, bd, specs, _label in master_data:
             if not User.objects.filter(username=uname).exists():
                 u = User.objects.create_user(uname, password='master123', first_name=fn, last_name=ln)
                 m = Master.objects.create(user=u, phone=phone, birth_date=bd)

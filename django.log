@@ -885,6 +885,3 @@ INFO 2026-09-18 14:10:52,728 django.utils.autoreload Watching for file changes w
 INFO 2026-09-18 14:24:45,556 django.utils.autoreload Watching for file changes with StatReloader
 INFO 2026-09-18 14:27:45,058 django.utils.autoreload Watching for file changes with StatReloader
 INFO 2026-09-18 14:31:00,061 django.utils.autoreload Watching for file changes with StatReloader
-INFO 2026-11-23 12:59:40,127 django.utils.autoreload Watching for file changes with StatReloader
-WARNING 2026-11-23 12:59:49,383 django.request Not Found: /media/company/about_company.mp4
-WARNING 2026-11-23 12:59:49,388 django.request Not Found: /media/company/greeting.mp3

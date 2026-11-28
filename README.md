@@ -9,7 +9,7 @@
 ## Стек
 
 - Язык: Python 3.13
-- Фреймворк: Django 5.2
+- Фреймворк: Django 5.2 (шаблоны Django, без отдельного фронтенда)
 - СУБД: SQLite по умолчанию, PostgreSQL 16 (через docker compose)
 - Библиотеки: requests (внешние API), Pillow (картинки), matplotlib (график статистики), django-cleanup, gunicorn
 - Запуск в контейнерах: Docker, docker compose
@@ -33,7 +33,7 @@
 - shop/templates — HTML-шаблоны
 - shop/static — стили, иконки, прайс-лист
 - shop/management/commands/seed_data.py — команда заполнения БД тестовыми данными
-- shop/tests — автотесты (модели, формы, представления)
+- shop/tests — автотесты
 - media — загруженные картинки (баннеры, партнёры, сотрудники)
 
 ## Точки интеграции
@@ -44,6 +44,7 @@
 - FavQs API: цитата дня на главной для вошедших пользователей
 - Сессии Django: хранение корзины
 
+Если внешние API недоступны, страница всё равно открывается, просто без погоды и цитаты.
 
 ## Запуск
 
@@ -68,10 +69,21 @@
 
     pip install -r requirements-dev.txt
     pytest
+    ruff check .
 
 ## Документация
 
 - docs/requirements.md — требования и их верификация
 - docs/order_states.md — диаграмма состояний заказа
-- docs/tests.md — описание тестов и покрытие
+- docs/tests.md — описание автотестов и покрытие
+- docs/test_plan.md — план тестирования
+- docs/checklist.md — чек-лист
+- docs/test_cases.md — тест-кейсы и результаты выполнения
+- docs/frontend_testing.md — вёрстка и совместимость, таблица «проверка × браузер»
+- docs/api_testing.md — коллекция Insomnia и отчёт запуска
+- docs/security.md — проверки безопасности
+- docs/ui_autotests.md — UI-автотесты (папка ui_tests)
+- docs/load_testing.md — нагрузочное тестирование (Locust, папка docs/load)
+- docs/lint.md — проверка линтером ruff (ruff.toml)
+- docs/traceability.md — матрица трассируемости
 - ISSUES.md — найденные дефекты

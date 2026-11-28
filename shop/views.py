@@ -3,14 +3,13 @@ import calendar
 import io
 import logging
 from collections import defaultdict
-from datetime import timezone as dt_timezone
 from decimal import Decimal
 from statistics import mean, median, multimode
 
 import matplotlib
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MaxNLocator
 import requests
 from django.conf import settings
 from django.contrib import messages
@@ -21,12 +20,24 @@ from django.db.models import Count
 from django.db.models.functions import TruncMonth, TruncYear
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-
+from matplotlib.ticker import MaxNLocator
 
 from .forms import RegisterClientForm, ReviewForm
 from .models import (
-    Article, Client, CompanyInfo, Employee, GlossaryTerm, Master, Order,
-    OrderService, Partner, PromoCode, RepairCategory, Review, Service, Vacancy
+    Article,
+    Client,
+    CompanyInfo,
+    Employee,
+    GlossaryTerm,
+    Master,
+    Order,
+    OrderService,
+    Partner,
+    PromoCode,
+    RepairCategory,
+    Review,
+    Service,
+    Vacancy,
 )
 
 CART_SESSION_KEY = 'cart'
@@ -46,7 +57,7 @@ def _cart_items(request):
     items = []
     total = Decimal('0.00')
     if cart:
-        services = Service.objects.filter(pk__in=[int(k) for k in cart.keys()]) \
+        services = Service.objects.filter(pk__in=[int(k) for k in cart]) \
             .select_related('service_type__category').prefetch_related('servicepart_set__part')
         for service in services:
             qty = cart.get(str(service.pk), 0)
@@ -99,12 +110,12 @@ def get_quote():
 
 def base_context():
     now = timezone.localtime(timezone.now())
-    
-    # 1. Корректный перевод в UTC и форматирование в строку, 
+
+    # 1. Корректный перевод в UTC и форматирование в строку,
     # чтобы Django-шаблон не конвертировал время обратно в местное
     utc_now_obj = timezone.now()
     utc_now_str = utc_now_obj.strftime('%d/%m/%Y %H:%M')
-    
+
     return {
         'now': now,
         'utc_now': utc_now_str,  # Теперь в шаблоне гарантированно будет UTC
@@ -652,7 +663,8 @@ def client_dashboard(request):
     ctx = base_context()
     ctx.update({
         'client': client,
-        'orders': Order.objects.filter(client=client).prefetch_related('services').select_related('master', 'repair_object'),
+        'orders': Order.objects.filter(client=client)
+                .prefetch_related('services').select_related('master', 'repair_object'),
     })
     return render(request, 'shop/client_dashboard.html', ctx)
 
@@ -704,7 +716,8 @@ def master_dashboard(request):
     ctx = base_context()
     ctx.update({
         'master': master,
-        'orders': Order.objects.filter(master=master).select_related('client', 'repair_object').prefetch_related('services'),
+        'orders': Order.objects.filter(master=master)
+                .select_related('client', 'repair_object').prefetch_related('services'),
     })
     return render(request, 'shop/master_dashboard.html', ctx)
 
@@ -732,7 +745,9 @@ def statistics(request):
         messages.error(request, 'Доступ запрещён.')
         return redirect('index')
 
-    clients = Client.objects.select_related('user').prefetch_related('orders__orderservice_set__service__service_type__category').all().order_by('user__last_name', 'user__first_name')
+    clients = (Client.objects.select_related('user')
+               .prefetch_related('orders__orderservice_set__service__service_type__category')
+               .order_by('user__last_name', 'user__first_name'))
     client_stats = []
     for client in clients:
         total = sum((order.total_price() for order in client.orders.all()), Decimal('0.00'))
@@ -753,7 +768,9 @@ def statistics(request):
     }
 
     category_map = defaultdict(lambda: {'name': '', 'orders_count': 0, 'revenue': Decimal('0.00')})
-    for order in Order.objects.select_related('client', 'master', 'repair_object', 'promo_code').prefetch_related('orderservice_set__service__service_type__category'):
+    orders = (Order.objects.select_related('client', 'master', 'repair_object', 'promo_code')
+              .prefetch_related('orderservice_set__service__service_type__category'))
+    for order in orders:
         for order_service in order.orderservice_set.all():
             category = order_service.service.service_type.category
             bucket = category_map[category.pk]

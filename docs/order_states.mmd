@@ -1,0 +1,14 @@
+stateDiagram-v2
+    state "Новый" as New
+    state "В работе" as InProgress
+    state "Готов" as Ready
+    state "Выдан" as Issued
+    state "Отменён" as Cancelled
+    [*] --> New: клиент создал заказ
+    New --> InProgress: мастер взял в работу
+    New --> Cancelled: мастер отменил заказ
+    InProgress --> Ready: мастер закончил ремонт
+    InProgress --> Cancelled: мастер отменил заказ
+    Ready --> Issued: клиент забрал вещь
+    Issued --> [*]
+    Cancelled --> [*]

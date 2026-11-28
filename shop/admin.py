@@ -1,9 +1,25 @@
 from django.contrib import admin
+
 from .models import (
-    RepairCategory, ServiceType, Specialization, SparePart,
-    Service, ServicePart, Client, Master, RepairObject,
-    Order, OrderService, Article, GlossaryTerm, Employee,
-    Vacancy, Review, PromoCode, CompanyInfo, Partner
+    Article,
+    Client,
+    CompanyInfo,
+    Employee,
+    GlossaryTerm,
+    Master,
+    Order,
+    OrderService,
+    Partner,
+    PromoCode,
+    RepairCategory,
+    RepairObject,
+    Review,
+    Service,
+    ServicePart,
+    ServiceType,
+    SparePart,
+    Specialization,
+    Vacancy,
 )
 
 

@@ -1,0 +1,11 @@
+flowchart LR
+    U[Браузер: клиент, мастер, админ] --> D[Django: urls и views]
+    D --> T[Шаблоны HTML]
+    D --> M[Модели ORM]
+    D --> S[Сессия: корзина]
+    M --> DB[(SQLite или PostgreSQL)]
+    D --> F[Файлы media]
+    D --> W[OpenWeather API]
+    D --> Q[FavQs API]
+    D --> L[django.log]
+    A[Админ-панель Django] --> M
