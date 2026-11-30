@@ -13,7 +13,7 @@
 - Page Object: ui_tests/pages (base.py, auth.py, shop.py, orders.py). В тестах нет селекторов, только методы страниц (login, register, search, add_to_cart, pay, create, change_status и т.д.).
 - Свои данные у каждого теста: фикстуры в ui_tests/conftest.py создают клиента, мастера, услугу и заказ с уникальными именами (uuid). Тесты не зависят друг от друга: проверено запуском в случайном порядке (pytest-randomly), 3 запуска подряд.
 - Явные ожидания: проверки через expect(...) и wait_for_url, фиксированных пауз (sleep) нет. Максимум ожидания 5 секунд.
-- Скриншот при падении: фикстура page сохраняет ui_tests/screenshots/<имя теста>.png. Пример: docs/ui_failure_screenshot_example.png (искусственно упавший тест).
+- Скриншот при падении: фикстура page сохраняет ui_tests/screenshots/<имя теста>.png.
 
 ## Тесты
 
