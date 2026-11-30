@@ -885,3 +885,153 @@ INFO 2026-09-18 14:10:52,728 django.utils.autoreload Watching for file changes w
 INFO 2026-09-18 14:24:45,556 django.utils.autoreload Watching for file changes with StatReloader
 INFO 2026-09-18 14:27:45,058 django.utils.autoreload Watching for file changes with StatReloader
 INFO 2026-09-18 14:31:00,061 django.utils.autoreload Watching for file changes with StatReloader
+ERROR 2026-11-28 21:47:19,949 shop.views Failed to fetch weather data
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 84, in get_weather
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://api.openweathermap.org/data/2.5/weather?q=Minsk&appid=281e80a48840cf04a4a8349046327372&units=metric&lang=ru
+ERROR 2026-11-28 21:47:19,951 shop.views Failed to fetch quote data
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 101, in get_quote
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://favqs.com/api/qotd
+ERROR 2026-11-28 21:47:19,961 shop.views Failed to fetch weather data
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 83, in get_weather
+    response = requests.get(url, timeout=3)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 1215, in send
+    return self._on_request(adapter, request, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 1148, in _on_request
+    request, match.get_response(request)
+             ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 623, in get_response
+    raise self.body
+requests.exceptions.Timeout
+ERROR 2026-11-28 21:47:19,964 shop.views Failed to fetch quote data
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 100, in get_quote
+    response = requests.get('https://favqs.com/api/qotd', headers=headers, timeout=3)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 1215, in send
+    return self._on_request(adapter, request, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 1148, in _on_request
+    request, match.get_response(request)
+             ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 623, in get_response
+    raise self.body
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 83, in get_weather
+    response = requests.get(url, timeout=3)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 1215, in send
+    return self._on_request(adapter, request, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 1148, in _on_request
+    request, match.get_response(request)
+             ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/matebook14/Рабочий стол/IGI/IGI/LR5/venv/lib/python3.14/site-packages/responses/__init__.py", line 623, in get_response
+    raise self.body
+requests.exceptions.Timeout
+INFO 2026-11-28 21:47:19,979 shop.views Order created: #1 by c1
+INFO 2026-11-28 21:47:19,982 shop.views Order #1 status updated to in_progress by m1
+INFO 2026-11-28 21:47:19,991 shop.views Order #1 status updated to ready by m1
+INFO 2026-11-28 21:47:19,998 shop.views Order #1 status updated to issued by m1
+INFO 2026-11-28 21:47:20,013 shop.views Order #1 status updated to in_progress by m1
+INFO 2026-11-28 21:47:20,016 shop.views Order #1 status updated to cancelled by m1
+INFO 2026-11-28 21:47:20,026 shop.views Order #1 status updated to cancelled by m1
+INFO 2026-11-28 21:47:20,036 shop.views Order #1 status updated to in_progress by m1
+INFO 2026-11-28 21:47:20,038 shop.views Order #1 status updated to ready by m1
+WARNING 2026-11-28 21:47:20,079 django.request Not Found: /master/order/1/status/
+INFO 2026-11-28 21:47:20,113 shop.views Client registered: anna
+INFO 2026-11-28 21:47:20,117 shop.views Order created: #1 by anna
+INFO 2026-11-28 21:47:20,119 shop.views User logged out: anna
+INFO 2026-11-28 21:47:20,186 shop.views Fake payment completed for IVAN, total 25.00
+INFO 2026-11-28 21:47:20,238 shop.views Service created by admin
+INFO 2026-11-28 21:47:20,241 shop.views Service updated by admin
+INFO 2026-11-28 21:47:20,244 shop.views Service deleted by admin
+INFO 2026-11-28 21:47:20,604 shop.views User logged in: c1
+ERROR 2026-11-28 21:47:20,689 shop.views Failed to fetch weather data
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 83, in get_weather
+    response = requests.get(url, timeout=3)
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+requests.exceptions.Timeout
+ERROR 2026-11-28 21:47:20,693 shop.views Failed to fetch weather data
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 83, in get_weather
+    response = requests.get(url, timeout=3)
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+requests.exceptions.ConnectionError
+ERROR 2026-11-28 21:47:20,803 shop.views Failed to build statistics chart
+Traceback (most recent call last):
+  File "/home/matebook14/Рабочий стол/_VPO_LR5/shop/views.py", line 135, in _build_statistics_chart
+    fig = plt.figure(
+        figsize=(16, 15),
+        dpi=140,
+        constrained_layout=True
+    )
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1241, in _execute_mock_call
+    raise effect
+RuntimeError
+INFO 2026-11-30 17:38:52,604 shop.views User logged in: client_c42b4419
+INFO 2026-11-30 17:38:53,879 shop.views Client registered: newbie_ui
+INFO 2026-11-30 17:38:55,772 shop.views Fake payment completed for IVAN IVANOV, total 15.00
+INFO 2026-11-30 17:38:56,223 shop.views User logged in: client_af333cac
+INFO 2026-11-30 17:38:57,007 shop.views Order created: #1 by client_af333cac
+INFO 2026-11-30 17:38:57,438 shop.views User logged in: master_328a0f3a
+INFO 2026-11-30 17:38:58,354 shop.views Order #2 status updated to in_progress by master_328a0f3a
+INFO 2026-11-30 17:38:58,475 shop.views User logged out: master_328a0f3a
+INFO 2026-11-30 17:38:58,670 shop.views User logged in: client_15feadd3
+INFO 2026-11-30 17:38:59,520 shop.views User logged in: client_190017bd

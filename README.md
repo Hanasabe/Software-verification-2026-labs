@@ -9,7 +9,7 @@
 ## Стек
 
 - Язык: Python 3.13
-- Фреймворк: Django 5.2 (шаблоны Django, без отдельного фронтенда)
+- Фреймворк: Django 5.2
 - СУБД: SQLite по умолчанию, PostgreSQL 16 (через docker compose)
 - Библиотеки: requests (внешние API), Pillow (картинки), matplotlib (график статистики), django-cleanup, gunicorn
 - Запуск в контейнерах: Docker, docker compose
@@ -18,7 +18,7 @@
 
 ![Архитектура](docs/architecture.png)
 
-Исходник схемы: docs/architecture.mmd
+Исходник схемы: docs/architecture.drawio
 
 Браузер обращается к Django. Маршруты (urls.py) вызывают функции в views.py, они работают с БД через модели и отдают HTML-шаблоны. Корзина хранится в сессии. Админ-панель Django работает с теми же моделями.
 
@@ -42,9 +42,7 @@
 - Файловая система: папка media (картинки и видео), django.log (журнал), staticfiles (после collectstatic)
 - OpenWeather API: погода на главной для вошедших пользователей
 - FavQs API: цитата дня на главной для вошедших пользователей
-- Сессии Django: хранение корзины
 
-Если внешние API недоступны, страница всё равно открывается, просто без погоды и цитаты.
 
 ## Запуск
 
@@ -80,7 +78,7 @@
 - docs/checklist.md — чек-лист
 - docs/test_cases.md — тест-кейсы и результаты выполнения
 - docs/frontend_testing.md — вёрстка и совместимость, таблица «проверка × браузер»
-- docs/api_testing.md — коллекция Insomnia и отчёт запуска
+- docs/api_testing.md — коллекция Postman и отчёт запуска
 - docs/security.md — проверки безопасности
 - docs/ui_autotests.md — UI-автотесты (папка ui_tests)
 - docs/load_testing.md — нагрузочное тестирование (Locust, папка docs/load)

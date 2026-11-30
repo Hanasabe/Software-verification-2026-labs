@@ -6,14 +6,14 @@ repair_shop/__init__.py                     0      0   100%
 repair_shop/urls.py                         7      1    86%   12
 shop/__init__.py                            0      0   100%
 shop/admin.py                              89      0   100%
-shop/forms.py                              59      5    92%   19-20, 112-114
+shop/forms.py                              59      5    92%   18-19, 111-113
 shop/management/__init__.py                 0      0   100%
 shop/management/commands/__init__.py        0      0   100%
-shop/management/commands/seed_data.py     105      0   100%
-shop/models.py                            266     14    95%   30, 45, 57, 72, 90, 177, 236, 276, 290, 307, 323, 341, 359, 429
+shop/management/commands/seed_data.py     102    102     0%   5-283
+shop/models.py                            266     26    90%   30, 45, 57, 72, 90, 170, 177, 236, 276, 290, 307, 323, 341, 359, 399, 403-413, 429
 shop/urls.py                                3      0   100%
-shop/views.py                             497     73    85%   54, 367-372, 387-392, 409, 448-450, 454-456, 460-462, 466-468, 472, 476, 480-482, 486-501, 507-510, 514-517, 531, 553-557, 573-575, 579-584, 649-651, 701-703, 817, 839, 852
+shop/views.py                             497     95    81%   65, 372-373, 378-383, 398-403, 420, 424, 430-435, 459-461, 465-467, 471-473, 477-479, 483, 487, 491-493, 497-512, 518-521, 525-528, 542, 554-555, 564-568, 584-586, 590-595, 606, 660-662, 676-678, 711-722, 819, 834, 840, 856, 869
 ---------------------------------------------------------------------
-TOTAL                                    1026     93    91%
-Required test coverage of 70.0% reached. Total coverage: 90.94%
-180 passed in 5.47s
+TOTAL                                    1023    229    78%
+Required test coverage of 70.0% reached. Total coverage: 77.61%
+73 passed in 1.75s

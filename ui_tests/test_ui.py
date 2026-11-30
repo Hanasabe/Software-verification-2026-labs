@@ -99,7 +99,7 @@ def test_review_is_shown_in_list(page, base_url, client_profile):
     expect(page.get_by_text('Отзыв из UI-теста')).to_be_visible()
 
 
-@pytest.mark.xfail(reason='ISSUE-6: логотип не ссылка на главную', strict=True)
+@pytest.mark.xfail(reason='ISSUE-5: логотип не ссылка на главную', strict=True)
 def test_logo_click_opens_home_page(page, base_url):
     CatalogPage(page, base_url).open()
 

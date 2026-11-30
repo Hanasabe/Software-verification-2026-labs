@@ -28,6 +28,6 @@
 | test_client_creates_order_with_status_new | создание заказа |
 | test_master_changes_status_and_client_sees_it | мастер меняет статус, клиент видит |
 | test_review_is_shown_in_list | добавление отзыва |
-| test_logo_click_opens_home_page | переход на главную по логотипу (xfail, ISSUE-6) |
+| test_logo_click_opens_home_page | переход на главную по логотипу (xfail, ISSUE-5) |
 
-Результат: 9 прошли, 1 ожидаемо падает (xfail, ISSUE-6).
+Результат: 9 прошли, 1 ожидаемо падает (xfail, ISSUE-5).

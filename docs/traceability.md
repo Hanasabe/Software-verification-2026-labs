@@ -4,82 +4,73 @@
 
 | Требование | ТК (ЛР3) | pytest (ЛР2) | ЛР4 | ЛР5 | Дефекты |
 |---|---|---|---|---|---|
-| FR1 | TC-01 | test_index_public, test_company_history_items | вёрстка, API-1, UI | - | - |
-| FR2 | TC-02 | test_service_full_price* | API-1 | - | - |
-| FR3 | TC-03, TC-04 | test_catalog_search | API-1, UI | - | - |
-| FR4 | TC-05, TC-06 | test_catalog_filters_by_category | API-1 | - | ISSUE-2 |
-| FR5 | TC-07 | test_catalog_sort_by_price | API-1 | - | - |
-| FR6 | TC-08 | test_register_* | API-2, UI | - | - |
-| FR7 | TC-09 | test_phone_validator_* | API-2, UI | - | - |
-| FR8 | TC-10, TC-11 | test_age_*, test_underage_user_rejected | API-2 | - | - |
-| FR9 | TC-12, TC-13 | test_login_with_password | API-2, UI | - | - |
-| FR10 | TC-14 | test_cart_* | API-3, UI | - | - |
-| FR11 | TC-15, TC-16, TC-17 | test_payment_* | API-3, UI | - | - |
-| FR12 | TC-18, TC-19 | test_order_lifecycle_*, test_order_with_several_* | API-4, UI | - | - |
-| FR13 | TC-20, TC-21 | test_order_total_* | - | - | - |
-| FR14 | TC-22, TC-37 | test_login_client_dashboard_* | API-4 | - | - |
-| FR15 | TC-23, TC-26, TC-27 | test_order_follows_status_path, test_master_dashboard_* | API-6, UI | - | ISSUE-4 |
-| FR16 | TC-24, TC-25 | test_master_cannot_change_foreign_order, test_client_cannot_change_* | API-6, безопасность | - | - |
-| FR17 | TC-28, TC-29, TC-30 | test_review_* | API-5, UI, безопасность | - | - |
-| FR18 | TC-31 | test_promo_is_active | - | - | ISSUE-1 |
-| FR19 | TC-32, TC-33 | test_admin_service_*, test_client_cannot_manage_services | API-7 | - | - |
-| FR20 | TC-34, TC-35 | test_statistics_* | API-7 | - | - |
-| FR21 | TC-36 | - | - | - | - |
-| FR22 | TC-38 | test_index_shows_weather_*, test_index_works_when_* | - | - | - |
-| FR23 | - | - | вёрстка, UI (xfail) | - | ISSUE-6 |
-| FR24 | - | - | безопасность | - | ISSUE-9 |
-| NFR1 | - | - | - | нагрузочный | ISSUE-13 |
-| NFR2 | - | test_index_works_when_services_are_unreachable | - | - | - |
-| NFR3 | - | - | безопасность | - | - |
-| NFR4 | - | test_statistics_closed_*, test_order_page_requires_client_profile | API-8, безопасность | - | - |
-| NFR5 | - | - | - | - | - |
-| NFR6 | - | - | безопасность | - | ISSUE-11 |
-| NFR7 | - | test_base_context_uses_minsk_time_* | - | - | - |
-| NFR8 | - | весь набор (180 тестов) | - | - | ISSUE-3 |
-| NFR9 | - | - | - | нагрузочный | ISSUE-13 |
-| NFR10 | - | - | - | стрессовый | - |
-| NFR11 | - | - | - | ruff | - |
+| FR1 | TC-01 | - | вёрстка, API-1 | - | - |
+| FR2 | TC-02 | - | API-1 | - | - |
+| FR3 | TC-03, TC-04, TC-07 | test_catalog | API-1, UI | - | - |
+| FR4 | TC-05, TC-06 | - | API-1 | - | ISSUE-2 |
+| FR5 | TC-08 | test_register_form, test_register_and_order, test_register_bad_data | API-2, UI | - | - |
+| FR6 | TC-09 | test_phone, test_client_save, test_register_bad_data | API-2, UI | - | - |
+| FR7 | TC-10, TC-11 | test_age, test_client_save, test_register_bad_data | API-2 | - | - |
+| FR8 | TC-12, TC-13 | test_login | API-2, UI | - | - |
+| FR9 | TC-14 | test_cart_and_payment | API-3, UI | - | - |
+| FR10 | TC-15, TC-16, TC-17 | test_cart_and_payment, test_payment_empty_cart | API-3, UI | - | - |
+| FR11 | TC-18, TC-19, TC-20, TC-21, TC-22, TC-37 | test_order_total, test_total_with_promo, test_order_lifecycle, test_order_missing_data | API-4, UI, безопасность | - | ISSUE-8 |
+| FR12 | TC-23, TC-24, TC-25, TC-26, TC-27 | test_order_lifecycle, test_status_path, test_bad_status, test_status_forbidden | API-6, UI, безопасность | - | ISSUE-3 |
+| FR13 | TC-28, TC-29, TC-30 | test_review, test_review_bad_rating, test_review_foreign | API-5, UI, безопасность | - | - |
+| FR14 | TC-31 | test_promo_active | - | - | ISSUE-1 |
+| FR15 | TC-32, TC-33, TC-36 | test_service_admin, test_service_client_denied | API-7 | - | - |
+| FR16 | TC-34, TC-35 | test_statistics, test_statistics_denied, test_chart_* | API-7 | - | - |
+| FR17 | TC-38 | test_weather_*, test_index_with_api, test_index_api_down | - | - | - |
+| NFR1 | - | - | - | нагрузочный | ISSUE-12 |
+| NFR2 | - | test_weather_error, test_index_api_down | - | - | - |
+| NFR3 | - | test_status_forbidden, test_statistics_denied | API-8, безопасность | - | - |
+| NFR4 | - | - | - | - | - |
+| NFR5 | - | - | безопасность | - | ISSUE-10 |
+| NFR6 | - | - | - | - | - |
+| NFR7 | - | - | - | нагрузочный, стрессовый | ISSUE-12 |
+| NFR8 | - | - | - | ruff | - |
 
 ## Покрытие требований
 
 | Показатель | Значение |
 |---|---|
-| Требований всего | 35 (FR 24, NFR 11) |
-| Покрыто тест-кейсами ЛР3 | 22 из 35 (62%), из них FR 22 из 24 |
-| Покрыто любым тестом (ЛР2–ЛР5) | 34 из 35 (97%) |
+| Требований всего | 25 (FR 17, NFR 8) |
+| Покрыто тест-кейсами ЛР3 | 17 из 25 (68%), из них FR 17 из 17 |
+| Покрыто любым тестом (ЛР2–ЛР5) | 23 из 25 (92%) |
 | Тест-кейсов ЛР3 | 38, все связаны с требованием |
 
 ## Требования без тестов
 
-- Совсем без тестов: NFR5.
-- Без тест-кейсов ЛР3, но с автотестами: FR23, FR24, NFR1, NFR2, NFR3, NFR4, NFR6, NFR7, NFR8, NFR9, NFR10, NFR11.
-- Пояснения: NFR5 — в среде нет Docker; проверено только чтением docker-compose.yml и entrypoint.sh. FR21 (админ-панель) покрыт только ручным ТК-36, автотеста нет.
+- Совсем без тестов: NFR4, NFR6.
 
 ## Тесты без требований
 
-Тесты, которые не относятся ни к одному требованию (нужно добавить требование или признать тест лишним):
+Тесты и проверки, для которых в docs/requirements.md нет подходящего требования (нужно добавить требование или признать тест лишним):
 
 | Тесты | Что проверяют | Решение |
 |---|---|---|
-| test_promo_clean_*, test_promo_with_end_before_start_*, test_promo_discount_limit_*, test_promo_code_must_be_unique | правила данных промокода | пропущено требование: добавить в FR21 или FR18 |
-| test_deleting_* (4 теста), test_orders_are_sorted_newest_first, test_new_order_has_status_new_and_dates | целостность данных, порядок | пропущено требование к целостности данных |
-| test_company_info_str, test_article_ordering | строка модели, порядок новостей | лишние, можно удалить |
-| test_seed_data_command_populates_demo_content | команда seed_data | пропущено требование (README, запуск) |
+| test_promo_wrong_dates, test_promo_invalid | правила данных промокода (скидка до 100, даты) | пропущено требование, добавить к FR14 |
+| test_delete_master, test_delete_client | что удаление не ломает заказы | пропущено требование к целостности данных |
+| TC-07 | сортировка каталога по цене | привязан к FR3, но в FR3 только поиск: расширить FR3 |
+| TC-20, TC-21 | сумма заказа и скидка по промокоду | привязаны к FR11, сумму стоит вынести в отдельное требование |
+| TC-22, TC-37 | клиент видит только свои заказы | привязаны к FR11, нужно отдельное требование |
+| TC-24, TC-25 | чужой заказ менять нельзя | привязаны к FR12, нужно отдельное требование |
+| TC-36 | админ-панель открывается | привязан к FR15, нужно отдельное требование |
+| проверки безопасности: пароль в виде хеша, CSRF | NFR3 ЛР1 не вошёл в версию спецификации ЛР2 | пропущено требование |
+| тест test_logo_click_opens_home_page (xfail) | логотип ведёт на главную | пропущено требование (ISSUE-5) |
 
-Дефекты без требования: ISSUE-5, ISSUE-7, ISSUE-8 (вёрстка), ISSUE-10, ISSUE-12 (безопасность). Для вёрстки и безопасности в SRS нет требований, поэтому дефекты нашлись «вне» них. Нужно добавить требования (адаптивность, отсутствие 404 в консоли, DEBUG выключен, секреты не в коде).
+Дефекты без требования: ISSUE-4, ISSUE-5, ISSUE-6, ISSUE-7 (вёрстка), ISSUE-9, ISSUE-11 (безопасность). Для вёрстки и безопасности в спецификации нет требований, поэтому дефекты нашлись «вне» них. Нужно добавить требования (адаптивность, отсутствие 404 в консоли, DEBUG выключен, секреты не в коде).
 
 ## Зоны риска (дефекты по требованиям)
 
 | Требование | Дефекты | Важность | Вес |
 |---|---|---|---|
-| FR24 | ISSUE-9 | высокая | 3 |
-| FR15 | ISSUE-4 | средняя | 2 |
+| FR11 | ISSUE-8 | высокая | 3 |
+| FR12 | ISSUE-3 | средняя | 2 |
 | FR4 | ISSUE-2 | низкая | 1 |
-| FR18 | ISSUE-1 | низкая | 1 |
-| FR23 | ISSUE-6 | низкая | 1 |
-| NFR1 | ISSUE-13 | низкая | 1 |
-| NFR6 | ISSUE-11 | низкая | 1 |
-| NFR8 | ISSUE-3 | низкая | 1 |
-| NFR9 | ISSUE-13 | низкая | 1 |
+| FR14 | ISSUE-1 | низкая | 1 |
+| NFR1 | ISSUE-12 | низкая | 1 |
+| NFR5 | ISSUE-10 | низкая | 1 |
+| NFR7 | ISSUE-12 | низкая | 1 |
 
-Вес: высокая 3, средняя 2, низкая 1. У каждого требования не больше одного дефекта, поэтому высокий риск определяет важность: FR24 (чужая вещь в заказе, высокая) и FR15 (переход статусов, средняя). Это зоны, где тестов нужно больше: добавить автотесты на FR24 и на запрет возврата статуса.
+Вес: высокая 3, средняя 2, низкая 1. Самые рискованные: FR11 (чужая вещь в заказе, высокая важность) и FR12 (возврат статуса заказа, средняя). Тестов на эти зоны нужно больше: добавить автотесты на чужую вещь в заказе и на запрет возврата статуса.
